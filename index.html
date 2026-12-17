@@ -1,1 +1,1880 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="pods" />
+  <title>pods — ແດສບອດສະຫຼຸບຍອດຂາຍ ແລະ ສະຕັອກ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+  <style>
+    :root {
+      --bg-canvas: #0b0c0e;
+      --bg-gradient: radial-gradient(circle at 50% 0%, rgba(180, 188, 200, 0.08) 0%, transparent 55%), linear-gradient(180deg, #0d0e11 0%, #090a0c 100%);
+      --header-bg: rgba(13, 15, 18, 0.85);
+      --dock-bg: rgba(13, 15, 18, 0.92);
+      --card-gradient: linear-gradient(165deg, rgba(28, 31, 38, 0.94) 0%, rgba(17, 19, 23, 0.97) 100%);
+      --row-bg: rgba(12, 14, 17, 0.72);
+      --input-bg: #0d0f12;
+      --btn-grad: linear-gradient(180deg, #2b303a 0%, #1c2027 100%);
+      --btn-hover: linear-gradient(180deg, #343a46 0%, #232830 100%);
+      --steel-hairline: rgba(212, 217, 224, 0.14);
+      --steel-bright: rgba(226, 232, 240, 0.28);
+      --text-primary: #eef1f5;
+      --text-secondary: #9aa2b1;
+      --text-tertiary: #6c7482;
+      --silver-highlight: #e2e8f0;
+      --steel-mid: #7d8592;
+      --donut-center-bg: radial-gradient(circle, rgba(24, 27, 32, 0.35) 55%, rgba(16, 18, 22, 0.22) 100%);
+      --metal-stop-1: #f8fafc;
+      --metal-stop-2: #9aa3b0;
+      --metal-stop-3: #e2e8f0;
+      --metal-stop-4: #6b7280;
+      --metal-stop-5: #cbd5e1;
+
+      --stock-glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 50%, rgba(18, 21, 27, 0.26) 100%);
+      --stock-glass-border: rgba(255, 255, 255, 0.20);
+      --stock-glass-shine: rgba(255, 255, 255, 0.28);
+      --stock-glass-shadow: 0 14px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--stock-glass-shine);
+
+      --pastel-red-bg: rgba(248, 113, 113, 0.16);
+      --pastel-red-border: rgba(252, 165, 165, 0.42);
+      --pastel-red-text: #fca5a5;
+      --pastel-red-stroke: #f89898;
+
+      --pastel-yellow-bg: rgba(250, 204, 21, 0.15);
+      --pastel-yellow-border: rgba(253, 224, 71, 0.40);
+      --pastel-yellow-text: #fde047;
+      --pastel-yellow-stroke: #f5d66b;
+    }
+
+    body.light-mode {
+      --bg-canvas: #e6e9ee;
+      --bg-gradient: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.75) 0%, transparent 60%), linear-gradient(180deg, #eceff3 0%, #dfe3ea 100%);
+      --header-bg: rgba(238, 241, 245, 0.88);
+      --dock-bg: rgba(238, 241, 245, 0.94);
+      --card-gradient: linear-gradient(165deg, rgba(250, 251, 253, 0.96) 0%, rgba(232, 236, 241, 0.96) 100%);
+      --row-bg: rgba(255, 255, 255, 0.68);
+      --input-bg: #f4f6f8;
+      --btn-grad: linear-gradient(180deg, #d8dee6 0%, #c4ccd6 100%);
+      --btn-hover: linear-gradient(180deg, #e2e7ee 0%, #cdd5df 100%);
+      --steel-hairline: rgba(55, 65, 81, 0.16);
+      --steel-bright: rgba(31, 41, 55, 0.28);
+      --text-primary: #14171c;
+      --text-secondary: #4b5563;
+      --text-tertiary: #6b7280;
+      --silver-highlight: #1f2937;
+      --steel-mid: #64748b;
+      --donut-center-bg: radial-gradient(circle, rgba(255, 255, 255, 0.55) 55%, rgba(226, 232, 240, 0.35) 100%);
+      --metal-stop-1: #334155;
+      --metal-stop-2: #64748b;
+      --metal-stop-3: #1e293b;
+      --metal-stop-4: #475569;
+      --metal-stop-5: #0f172a;
+
+      --stock-glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.18) 100%);
+      --stock-glass-border: rgba(255, 255, 255, 0.72);
+      --stock-glass-shine: rgba(255, 255, 255, 0.88);
+      --stock-glass-shadow: 0 12px 26px rgba(15, 23, 42, 0.08), inset 0 1px 0 var(--stock-glass-shine);
+
+      --pastel-red-bg: rgba(254, 202, 202, 0.62);
+      --pastel-red-border: rgba(248, 113, 113, 0.45);
+      --pastel-red-text: #991b1b;
+      --pastel-red-stroke: #ef8a8a;
+
+      --pastel-yellow-bg: rgba(254, 240, 138, 0.65);
+      --pastel-yellow-border: rgba(234, 179, 8, 0.45);
+      --pastel-yellow-text: #854d0e;
+      --pastel-yellow-stroke: #e5c158;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Lao', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image: var(--bg-gradient);
+      color: var(--text-primary);
+      padding-bottom: 92px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .stock-frosted-widget {
+      position: relative;
+      overflow: hidden;
+      background: var(--stock-glass-bg) !important;
+      backdrop-filter: blur(28px) saturate(180%) brightness(1.04);
+      -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.04);
+      border: 1px solid var(--stock-glass-border) !important;
+      border-radius: 22px !important;
+      box-shadow: var(--stock-glass-shadow) !important;
+    }
+
+    .stock-frosted-widget .legend-item {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    body.light-mode .stock-frosted-widget .legend-item {
+      background: rgba(255, 255, 255, 0.36);
+    }
+
+    .dark-priority-card {
+      background: linear-gradient(165deg, rgba(20, 23, 29, 0.98) 0%, rgba(11, 13, 16, 0.99) 100%);
+      border: 1px solid var(--steel-bright);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    body.light-mode .dark-priority-card {
+      background: linear-gradient(165deg, rgba(215, 221, 229, 0.96) 0%, rgba(198, 205, 215, 0.98) 100%);
+      border-color: rgba(31, 41, 55, 0.26);
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--steel-hairline);
+      padding: 12px 16px 10px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto;
+      max-width: 260px;
+    }
+
+    .pods-metal-svg {
+      width: 100%;
+      height: 50px;
+      overflow: visible;
+    }
+
+    .pods-wordmark {
+      font-family: 'Syne', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      fill: url(#steelMetalGradient);
+    }
+
+    .sub-status-row {
+      max-width: 640px;
+      margin: 8px auto 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--steel-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .mini-debt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .mini-debt-pill strong {
+      color: var(--pastel-yellow-text);
+      font-weight: 800;
+    }
+
+    .mini-damage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .mini-damage-pill strong {
+      color: var(--pastel-red-text);
+      font-weight: 800;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--btn-grad);
+      border: 1px solid var(--steel-bright);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .install-app-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--btn-grad);
+      border: 1px solid var(--silver-highlight);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .install-app-btn.show {
+      display: inline-flex;
+    }
+
+    .main-container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .steel-card {
+      background: var(--card-gradient);
+      border: 1px solid var(--steel-hairline);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 22px rgba(0, 0, 0, 0.14);
+    }
+
+    .metrics-grid .steel-card,
+    .metrics-grid .dark-priority-card {
+      margin-bottom: 0;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--steel-hairline);
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metric-caption {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--silver-highlight);
+      line-height: 1.25;
+    }
+
+    .metric-sub {
+      font-size: 0.7rem;
+      color: var(--text-tertiary);
+      margin-top: 6px;
+    }
+
+    .split-box-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sub-widget-box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(8, 10, 13, 0.68);
+      border: 1px solid var(--steel-hairline);
+    }
+
+    body.light-mode .sub-widget-box {
+      background: rgba(255, 255, 255, 0.52);
+    }
+
+    .sub-widget-label {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .sub-widget-val {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .pct-status-normal {
+      color: var(--silver-highlight);
+    }
+
+    .pct-status-yellow {
+      color: var(--pastel-yellow-text) !important;
+    }
+
+    .pct-status-red {
+      color: var(--pastel-red-text) !important;
+    }
+
+    .donut-layout {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .donut-frame {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--donut-center-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--stock-glass-border);
+    }
+
+    .donut-ring {
+      width: 132px;
+      height: 132px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(125, 133, 146, 0.24);
+      stroke-width: 11;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke: url(#steelArcGradient);
+      stroke-width: 11;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.65s ease, stroke 0.35s ease;
+    }
+
+    .ring-fill.is-yellow {
+      stroke: var(--pastel-yellow-stroke);
+    }
+
+    .ring-fill.is-red {
+      stroke: var(--pastel-red-stroke);
+    }
+
+    .donut-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .donut-percent {
+      display: block;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .donut-label {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .donut-legend {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      font-size: 0.8rem;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+
+    .swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    .swatch-silver { background: var(--silver-highlight); }
+    .swatch-slate { background: var(--steel-mid); }
+    .swatch-dim { background: #94a3b8; }
+
+    .detail-lot-card {
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      margin-bottom: 10px;
+    }
+
+    .detail-lot-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-lot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--steel-hairline);
+    }
+
+    .detail-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .mini-stat {
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--steel-hairline);
+      text-align: center;
+    }
+
+    .mini-stat-label {
+      font-size: 0.66rem;
+      color: var(--text-tertiary);
+      display: block;
+    }
+
+    .mini-stat-num {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .detail-foot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .list-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      margin-bottom: 8px;
+    }
+
+    .list-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .pct-badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--btn-grad);
+      border: 1px solid var(--steel-bright);
+    }
+
+    .type-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      border: 1px solid var(--steel-bright);
+      background: var(--btn-grad);
+      color: var(--text-primary);
+    }
+
+    .type-pill.self-use {
+      color: var(--text-secondary);
+      border-color: var(--steel-hairline);
+      background: transparent;
+    }
+
+    .type-pill.damage-pill {
+      color: var(--pastel-red-text);
+      border-color: var(--pastel-red-border);
+      background: var(--pastel-red-bg);
+    }
+
+    .bookshelf-rack {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(8, 10, 13, 0.55);
+      border: 1px solid var(--steel-hairline);
+      border-bottom: 4px solid var(--steel-bright);
+    }
+
+    body.light-mode .bookshelf-rack {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .book-slot-btn {
+      position: relative;
+      text-align: left;
+      padding: 12px 11px 12px 14px;
+      border-radius: 8px 12px 12px 8px;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      border-left: 5px solid var(--steel-mid);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .book-slot-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--steel-bright);
+    }
+
+    .book-slot-btn.active {
+      background: var(--btn-grad);
+      border-color: var(--silver-highlight);
+      border-left-color: var(--silver-highlight);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .book-slot-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .book-slot-meta {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .gray-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--steel-hairline);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .gray-input:focus {
+      border-color: var(--steel-bright);
+    }
+
+    .btn-steel {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--btn-grad);
+      color: var(--text-primary);
+      border: 1px solid var(--steel-bright);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-steel:hover {
+      background: var(--btn-hover);
+    }
+
+    .id-pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .id-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .id-chip-btn {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .id-chip-btn.active {
+      border-color: var(--steel-bright);
+      color: var(--text-primary);
+      background: var(--btn-grad);
+    }
+
+    .chat-panel {
+      height: 295px;
+      overflow-y: auto;
+      background: var(--input-bg);
+      border: 1px solid var(--steel-hairline);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .msg-item {
+      max-width: 78%;
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .msg-out {
+      align-self: flex-end;
+      background: var(--btn-grad);
+      border: 1px solid var(--steel-bright);
+      color: var(--text-primary);
+    }
+
+    .msg-in {
+      align-self: flex-start;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      color: var(--text-primary);
+    }
+
+    .msg-meta {
+      display: block;
+      font-size: 0.64rem;
+      color: var(--text-tertiary);
+      margin-top: 3px;
+    }
+
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--dock-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--steel-hairline);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 14px;
+      z-index: 50;
+    }
+
+    .dock-tab {
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      border-radius: 10px;
+      padding: 10px 8px;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .dock-tab.active {
+      background: var(--btn-grad);
+      border-color: var(--steel-bright);
+      color: var(--text-primary);
+    }
+
+    .view-pane { display: none; }
+    .view-pane.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="logo-wrap">
+      <svg class="pods-metal-svg" viewBox="0 0 260 52" xmlns="http://www.w3.org/2000/svg" aria-label="pods">
+        <defs>
+          <linearGradient id="steelMetalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--metal-stop-1)" />
+            <stop offset="28%" stop-color="var(--metal-stop-2)" />
+            <stop offset="52%" stop-color="var(--metal-stop-3)" />
+            <stop offset="78%" stop-color="var(--metal-stop-4)" />
+            <stop offset="100%" stop-color="var(--metal-stop-5)" />
+          </linearGradient>
+
+          <linearGradient id="steelArcGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--metal-stop-1)" />
+            <stop offset="100%" stop-color="var(--steel-mid)" />
+          </linearGradient>
+        </defs>
+        <text x="50%" y="41" text-anchor="middle" class="pods-wordmark">pods</text>
+      </svg>
+    </div>
+
+    <div class="sub-status-row">
+      <span class="mini-debt-pill">
+        <span>ຄ້າງຊຳລະ / ໜີ້:</span>
+        <strong id="headerDebtValue">0 ກີບ</strong>
+      </span>
+
+      <span class="mini-damage-pill">
+        <span>ເຄື່ອງເສຍຫາຍ:</span>
+        <strong id="headerDamageValue">0 ອັນ</strong>
+      </span>
+
+      <div class="header-actions">
+        <button id="installPodsAppBtn" class="install-app-btn" type="button" onclick="installPodsPwa()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>ຕິດຕັ້ງ pods</span>
+        </button>
+
+        <button id="themeToggleBtn" class="theme-toggle-btn" type="button" onclick="toggleThemeMode()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span id="themeText">ໂໝດສະຫວ່າງ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ໜ້າ 1: ແດສບອດຫຼັກ (ນັບສະເພາະລ໋ອດທີ່ເປີດຢູ່ — ປິດລ໋ອດແລ້ວເລີ່ມນັບໃໝ່ໝົດ) -->
+    <section id="view-dashboard" class="view-pane active">
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="activeLotTitleLabel" style="font-size:0.78rem; color:var(--text-secondary); font-weight:700;">ຮອບປັດຈຸບັນ (ລ໋ອດເປີດ)</span>
+          <span class="mini-debt-pill">
+            <span>ຍອດໜີ້:</span>
+            <strong id="dashDebtValue">0 ກີບ</strong>
+          </span>
+        </div>
+
+        <button class="btn-steel" type="button" onclick="exportSalesToExcel()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export Excel</span>
+        </button>
+      </div>
+
+      <div class="dark-priority-card">
+        <div class="card-top">
+          <div class="card-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+              <polyline points="16 7 22 7 22 13"></polyline>
+            </svg>
+            <span>ພາບລວມຍອດຂາຍ ແລະ ກຳໄລ (ລ໋ອດປັດຈຸບັນ)</span>
+          </div>
+          <span id="kpiSalesCount" style="font-size:0.72rem; color:var(--text-secondary);">ຂາຍໃຫ້ລູກຄ້າ 0 ອັນ</span>
+        </div>
+
+        <div class="split-box-grid">
+          <div class="sub-widget-box">
+            <div class="sub-widget-label">ຍອດຂາຍລວມ (ລ໋ອດນີ້)</div>
+            <div id="kpiTotalSales" class="sub-widget-val" style="color:var(--silver-highlight);">0 ກີບ</div>
+          </div>
+          <div class="sub-widget-box">
+            <div class="sub-widget-label">ກຳໄລສຸດທິ (ລ໋ອດນີ້)</div>
+            <div id="kpiTotalProfit" class="sub-widget-val" style="color:var(--silver-highlight);">0 ກີບ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="dark-priority-card">
+          <div class="metric-caption">ຍອດໃຊ້ເອງ (ລ໋ອດນີ້)</div>
+          <div id="kpiSelfAmount" class="metric-value">0 ກີບ</div>
+          <div id="kpiSelfQty" class="metric-sub">ໃຊ້ເອງ 0 ອັນ</div>
+        </div>
+
+        <div class="dark-priority-card">
+          <div class="metric-caption">ເຄື່ອງເສຍຫາຍ (ລ໋ອດນີ້)</div>
+          <div id="kpiDamageQty" class="metric-value pct-status-red">0 ອັນ</div>
+          <div id="kpiDamageNote" class="metric-sub">ຕັດສະຕັອກແລ້ວ • ບໍ່ໄລ່ເງິນ</div>
+        </div>
+      </div>
+
+      <div class="dark-priority-card">
+        <div class="metric-caption">ສະຕັອກຄົງເຫຼືອ (ລ໋ອດນີ້)</div>
+        <div id="kpiStockRemain" class="metric-value">0 ອັນ</div>
+        <div id="kpiStockTotal" class="metric-sub">ຈາກທັງໝົດ 0 ອັນ</div>
+      </div>
+
+      <div class="steel-card stock-frosted-widget" style="margin-top:14px;">
+        <div class="card-top">
+          <div class="card-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a9 9 0 0 1 9 9"></path>
+            </svg>
+            <span>ສະຖານະສະຕັອກຄົງເຫຼືອ (ລ໋ອດປັດຈຸບັນ)</span>
+          </div>
+          <span id="stockPercentLabel" class="pct-status-normal" style="font-size:0.8rem; font-weight:800;">0%</span>
+        </div>
+
+        <div class="donut-layout">
+          <div class="donut-frame">
+            <svg class="donut-ring" viewBox="0 0 120 120">
+              <circle class="ring-track" cx="60" cy="60" r="48"></circle>
+              <circle id="stockArc" class="ring-fill" cx="60" cy="60" r="48"
+                stroke-dasharray="301.59" stroke-dashoffset="301.59"></circle>
+            </svg>
+            <div class="donut-center">
+              <span id="donutPercentValue" class="donut-percent pct-status-normal">0%</span>
+              <span class="donut-label">ຄົງເຫຼືອ</span>
+            </div>
+          </div>
+
+          <div class="donut-legend">
+            <div class="legend-item">
+              <span class="legend-left">
+                <span class="swatch swatch-silver"></span>
+                <span>ເຫຼືອໃນສະຕັອກ</span>
+              </span>
+              <strong id="legendRemain">0 ອັນ</strong>
+            </div>
+            <div class="legend-item">
+              <span class="legend-left">
+                <span class="swatch swatch-slate"></span>
+                <span>ຂາຍ ແລະ ໃຊ້ໄປແລ້ວ</span>
+              </span>
+              <strong id="legendUsed">0 ອັນ</strong>
+            </div>
+            <div class="legend-item">
+              <span class="legend-left">
+                <span class="swatch swatch-dim"></span>
+                <span>ສະຕັອກທັງໝົດ</span>
+              </span>
+              <strong id="legendTotal">0 ອັນ</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            </svg>
+            <span>ສະຫຼຸບສິນຄ້າ ແລະ ລ໋ອດສະຕັອກທີ່ເປີດຢູ່</span>
+          </div>
+        </div>
+        <div id="productBreakdownContainer"></div>
+      </div>
+
+      <div class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            <span>ການແບ່ງປັນກຳໄລ (ລ໋ອດປັດຈຸບັນ)</span>
+          </div>
+        </div>
+        <div id="partnersContainer"></div>
+      </div>
+
+      <div class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>ລາຍການເຄື່ອງເສຍຫາຍ (ລ໋ອດປັດຈຸບັນ)</span>
+          </div>
+          <span id="dashDamageListBadge" class="pct-status-red" style="font-size:0.72rem; font-weight:800;">0 ອັນ</span>
+        </div>
+        <div id="dashDamageContainer"></div>
+      </div>
+
+      <div class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>ປະຫວັດການຂາຍ (ລ໋ອດປັດຈຸບັນ)</span>
+          </div>
+          <span style="font-size:0.7rem; color:var(--text-tertiary);">Real-time</span>
+        </div>
+        <div id="salesContainer"></div>
+      </div>
+
+    </section>
+
+    <!-- ໜ້າ 2: ຄັງລ໋ອດ -->
+    <section id="view-archive" class="view-pane">
+      <div class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>ຊັ້ນວາງລ໋ອດທີ່ປິດແລ້ວ (ຄລິກເລືອກເປີດເບິ່ງເປັນລ໋ອດ)</span>
+          </div>
+          <span id="closedLotsCountBadge" style="font-size:0.72rem; font-weight:700; color:var(--text-secondary);">0 ລ໋ອດ</span>
+        </div>
+
+        <div id="closedLotsShelf" class="bookshelf-rack"></div>
+      </div>
+
+      <div id="openedLotDetailPanel"></div>
+    </section>
+
+    <!-- ໜ້າ 3: ແຊັດ User -->
+    <section id="view-chat" class="view-pane">
+      <div class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>ແຊັດລະຫວ່າງ User (ແຍກຕາມເລກ ID)</span>
+          </div>
+          <span id="activePeerBadge" style="font-size:0.72rem; color:var(--text-secondary);">ຄູ່ສົນທະນາ: 1002</span>
+        </div>
+
+        <div class="id-pair-grid">
+          <div>
+            <label style="display:block; font-size:0.72rem; color:var(--text-secondary); margin-bottom:4px;">ID ຂອງຂ້ອຍ</label>
+            <input id="myIdInput" class="gray-input" type="text" placeholder="ເຊັ່ນ: 1001" value="1001" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.72rem; color:var(--text-secondary); margin-bottom:4px;">ID ປາຍທາງ (ລູກຄ້າ / User)</label>
+            <input id="peerIdInput" class="gray-input" type="text" placeholder="ເຊັ່ນ: 1002" value="1002" />
+          </div>
+        </div>
+
+        <div id="peerQuickList" class="id-preset-row">
+          <span style="font-size:0.7rem; color:var(--text-tertiary);">ID ທີ່ພົບ:</span>
+        </div>
+
+        <div id="chatLog" class="chat-panel"></div>
+
+        <div style="display:flex; gap:8px;">
+          <input id="chatMessageInput" class="gray-input" type="text" placeholder="ພິມຂໍ້ຄວາມບ່ອນນີ້..." />
+          <button id="sendMessageButton" class="btn-steel" type="button" style="padding:0 18px;">ສົ່ງ</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-dock">
+    <button class="dock-tab active" type="button" onclick="switchView('dashboard', this)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+      </svg>
+      <span>ແດສບອດ</span>
+    </button>
+
+    <button class="dock-tab" type="button" onclick="switchView('archive', this)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+      </svg>
+      <span>ຄັງລ໋ອດ</span>
+    </button>
+
+    <button class="dock-tab" type="button" onclick="switchView('chat', this)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>ແຊັດ User</span>
+    </button>
+  </nav>
+
+  <script>
+    (function setupPodsPwa() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="108" fill="#0d0f12"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#eef1f5" font-family="sans-serif" font-weight="800" font-size="136" letter-spacing="8">pods</text></svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(iconSvg)));
+
+      const appleTouchLink = document.createElement('link');
+      appleTouchLink.rel = 'apple-touch-icon';
+      appleTouchLink.href = iconUrl;
+      document.head.appendChild(appleTouchLink);
+
+      const manifestObj = {
+        name: 'pods',
+        short_name: 'pods',
+        start_url: './',
+        display: 'standalone',
+        background_color: '#0b0c0e',
+        theme_color: '#0b0c0e',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'pods-pwa-v1';
+          self.addEventListener('install', (e) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (e) => {
+            e.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              fetch(event.request).catch(() => caches.match(event.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    })();
+
+    let deferredPodsPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPodsPrompt = e;
+      document.getElementById('installPodsAppBtn').classList.add('show');
+    });
+
+    async function installPodsPwa() {
+      if (!deferredPodsPrompt) return;
+      deferredPodsPrompt.prompt();
+      await deferredPodsPrompt.userChoice;
+      deferredPodsPrompt = null;
+      document.getElementById('installPodsAppBtn').classList.remove('show');
+    }
+
+    const SUPABASE_URL = 'https://kmvwkgtdxhgbarbzfqda.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_CwXSobQoRj0X9eNvsZP2OQ_1Ie7Gmvt';
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let dashboardState = {
+      products: [],
+      partners: [],
+      sales: [],
+      messages: [],
+      debts: [],
+      damagedItems: [],
+      selectedArchiveLot: null
+    };
+
+    const formatLAK = (amount) => Number(amount || 0).toLocaleString('en-US') + ' ກີບ';
+
+    function getStockPercentTheme(pct) {
+      if (pct < 15) {
+        return { textClass: 'pct-status-red', arcClass: 'is-red' };
+      }
+      if (pct <= 30) {
+        return { textClass: 'pct-status-yellow', arcClass: 'is-yellow' };
+      }
+      return { textClass: 'pct-status-normal', arcClass: '' };
+    }
+
+    function toggleThemeMode() {
+      const isLight = document.body.classList.toggle('light-mode');
+      document.getElementById('themeText').textContent = isLight ? 'ໂໝດມືດ' : 'ໂໝດສະຫວ່າງ';
+      localStorage.setItem('pods_theme_mode', isLight ? 'light' : 'dark');
+    }
+
+    if (localStorage.getItem('pods_theme_mode') === 'light') {
+      document.body.classList.add('light-mode');
+      document.getElementById('themeText').textContent = 'ໂໝດມືດ';
+    }
+
+    function switchView(viewName, tabBtn) {
+      document.querySelectorAll('.view-pane').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.dock-tab').forEach(el => el.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
+      tabBtn.classList.add('active');
+
+      if (viewName === 'archive') {
+        renderArchiveShelf();
+      } else if (viewName === 'chat') {
+        renderPeerQuickList();
+        renderChatMessages();
+      }
+    }
+
+    function matchSalesToLotProducts(lotProducts, allSales) {
+      const ids = new Set(lotProducts.map(p => Number(p.id)));
+      const fullLabels = new Set(lotProducts.map(p => `${p.name} (${p.note || ''})`));
+      const names = new Set(lotProducts.map(p => p.name));
+      const lotNames = new Set(lotProducts.map(p => p.note || ''));
+
+      return allSales.filter(s => {
+        if (s.product_id && ids.has(Number(s.product_id))) return true;
+        if (fullLabels.has(s.product_name)) return true;
+        if (names.has(s.product_name) && lotNames.has(String(s.note || ''))) return true;
+        return false;
+      });
+    }
+
+    function matchDamageToLotProducts(lotProducts, allDamaged) {
+      const ids = new Set(lotProducts.map(p => Number(p.id)));
+      const lotNames = new Set(lotProducts.map(p => String(p.note || '')));
+      const itemNames = new Set(lotProducts.map(p => String(p.name || '')));
+
+      return allDamaged.filter(d => {
+        if (d.product_id && ids.has(Number(d.product_id))) return true;
+        if (lotNames.has(String(d.lot_name || '')) && itemNames.has(String(d.item_name || ''))) return true;
+        return false;
+      });
+    }
+
+    function groupProductsByLot(allProducts) {
+      const map = new Map();
+      allProducts.forEach(p => {
+        const key = p.note || 'ບໍ່ລະບຸລ໋ອດ';
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(p);
+      });
+      return Array.from(map.entries()).map(([lotName, items]) => ({
+        lotName,
+        items,
+        isClosed: items.length > 0 && items.every(i => i.lot_status === 'closed'),
+        closedAt: items.map(i => i.closed_at).filter(Boolean).sort().pop() || null
+      }));
+    }
+
+    function computeTotalDebt() {
+      let debtTotal = 0;
+
+      if (Array.isArray(dashboardState.debts) && dashboardState.debts.length > 0) {
+        dashboardState.debts.forEach(d => {
+          const val = Number(d.amount ?? d.total_amount ?? d.balance ?? d.remaining_amount ?? 0);
+          const isPaid = Boolean(d.is_paid) || ['paid', 'cleared'].includes(String(d.status || '').toLowerCase());
+          if (!isPaid) {
+            debtTotal += Math.max(0, val);
+          }
+        });
+        return debtTotal;
+      }
+
+      dashboardState.sales.forEach(s => {
+        const noteStr = String(s.note || '');
+        if (/ຄ້າງ|ໜີ້|debt|unpaid/i.test(noteStr)) {
+          debtTotal += Number(s.total_amount || 0);
+        }
+      });
+
+      return debtTotal;
+    }
+
+    function renderDashboardView() {
+      const openProducts = dashboardState.products.filter(p => p.lot_status !== 'closed');
+      const openLots = groupProductsByLot(openProducts);
+      const activeSales = matchSalesToLotProducts(openProducts, dashboardState.sales);
+      const activeDamages = matchDamageToLotProducts(openProducts, dashboardState.damagedItems);
+
+      const lotTitleEl = document.getElementById('activeLotTitleLabel');
+      if (openLots.length === 0) {
+        lotTitleEl.textContent = 'ຍັງບໍ່ມີລ໋ອດທີ່ເປີດຢູ່ (ເລີ່ມນັບໃໝ່ 0)';
+      } else {
+        lotTitleEl.textContent = `ກຳລັງນັບ: ${openLots.map(l => l.lotName).join(', ')}`;
+      }
+
+      let customerSalesTotal = 0;
+      let netProfitTotal = 0;
+      let customerQtyTotal = 0;
+      let selfUseTotal = 0;
+      let selfQtyTotal = 0;
+
+      activeSales.forEach(row => {
+        if (row.sale_type === 'customer') {
+          customerSalesTotal += Number(row.total_amount || 0);
+          netProfitTotal += Number(row.profit || 0);
+          customerQtyTotal += Number(row.quantity || 0);
+        } else {
+          selfUseTotal += Number(row.total_amount || 0);
+          selfQtyTotal += Number(row.quantity || 0);
+        }
+      });
+
+      const activeDamageQty = activeDamages.reduce((acc, d) => acc + Number(d.qty || 0), 0);
+      const damageText = `${activeDamageQty} ອັນ`;
+
+      const totalDebtFormatted = formatLAK(computeTotalDebt());
+      document.getElementById('headerDebtValue').textContent = totalDebtFormatted;
+      document.getElementById('dashDebtValue').textContent = totalDebtFormatted;
+      document.getElementById('headerDamageValue').textContent = damageText;
+      document.getElementById('kpiDamageQty').textContent = damageText;
+      document.getElementById('dashDamageListBadge').textContent = damageText;
+
+      document.getElementById('kpiTotalSales').textContent = formatLAK(customerSalesTotal);
+      document.getElementById('kpiSalesCount').textContent = `ຂາຍໃຫ້ລູກຄ້າແລ້ວ ${customerQtyTotal} ອັນ`;
+      document.getElementById('kpiTotalProfit').textContent = formatLAK(netProfitTotal);
+      document.getElementById('kpiSelfAmount').textContent = formatLAK(selfUseTotal);
+      document.getElementById('kpiSelfQty').textContent = `ໃຊ້ເອງ ${selfQtyTotal} ອັນ`;
+
+      let allStock = 0;
+      let remStock = 0;
+      openProducts.forEach(prod => {
+        allStock += Number(prod.total_stock || 0);
+        remStock += Number(prod.remaining_stock || 0);
+      });
+
+      const usedStock = Math.max(0, allStock - remStock);
+      const remainPct = allStock > 0 ? Math.round((remStock / allStock) * 100) : 0;
+      const pctTheme = getStockPercentTheme(remainPct);
+
+      document.getElementById('kpiStockRemain').textContent = `${remStock} ອັນ`;
+      document.getElementById('kpiStockTotal').textContent = `ຈາກທັງໝົດ ${allStock} ອັນ`;
+
+      const pctLabelEl = document.getElementById('stockPercentLabel');
+      const donutPctEl = document.getElementById('donutPercentValue');
+      const arcEl = document.getElementById('stockArc');
+
+      pctLabelEl.textContent = `${remainPct}%`;
+      pctLabelEl.className = pctTheme.textClass;
+      pctLabelEl.style.fontSize = '0.8rem';
+      pctLabelEl.style.fontWeight = '800';
+
+      donutPctEl.textContent = `${remainPct}%`;
+      donutPctEl.className = `donut-percent ${pctTheme.textClass}`;
+
+      arcEl.classList.remove('is-yellow', 'is-red');
+      if (pctTheme.arcClass) arcEl.classList.add(pctTheme.arcClass);
+
+      document.getElementById('legendRemain').textContent = `${remStock} ອັນ`;
+      document.getElementById('legendUsed').textContent = `${usedStock} ອັນ`;
+      document.getElementById('legendTotal').textContent = `${allStock} ອັນ`;
+
+      const circumference = 2 * Math.PI * 48;
+      arcEl.style.strokeDashoffset = circumference - (remainPct / 100) * circumference;
+
+      const breakdownEl = document.getElementById('productBreakdownContainer');
+      if (openProducts.length === 0) {
+        breakdownEl.innerHTML = `<div style="font-size:0.8rem; color:var(--text-tertiary);">ລ໋ອດກ່ອນໜ້າຖືກປິດແລ້ວ — ໄປເພີ່ມສະຕັອກລ໋ອດໃໝ່ທີ່ໜ້າແອັດມິນເພື່ອເລີ່ມນັບໃໝ່</div>`;
+      } else {
+        breakdownEl.innerHTML = openProducts.map(p => {
+          const lotLabel = p.note || 'ບໍ່ລະບຸລ໋ອດ';
+          const itemSales = matchSalesToLotProducts([p], activeSales);
+          const itemDamages = matchDamageToLotProducts([p], activeDamages);
+          const itemDmgQty = itemDamages.reduce((acc, d) => acc + Number(d.qty || 0), 0);
+          const soldCustQty = itemSales.filter(s => s.sale_type === 'customer').reduce((acc, s) => acc + Number(s.quantity || 0), 0);
+          const soldSelfQty = itemSales.filter(s => s.sale_type === 'self').reduce((acc, s) => acc + Number(s.quantity || 0), 0);
+          const itemRevenue = itemSales.filter(s => s.sale_type === 'customer').reduce((acc, s) => acc + Number(s.total_amount || 0), 0);
+          const itemProfit = itemSales.filter(s => s.sale_type === 'customer').reduce((acc, s) => acc + Number(s.profit || 0), 0);
+          const pctLeft = Number(p.total_stock || 0) > 0 ? Math.round((Number(p.remaining_stock || 0) / Number(p.total_stock || 0)) * 100) : 0;
+          const lotTheme = getStockPercentTheme(pctLeft);
+
+          return `
+            <div class="detail-lot-card">
+              <div class="detail-lot-head">
+                <div>
+                  <strong style="font-size:0.9rem;">${p.name}</strong>
+                  <span class="pct-badge">${lotLabel}</span>
+                </div>
+                <span class="${lotTheme.textClass}" style="font-size:0.78rem; font-weight:800;">ເຫຼືອ ${pctLeft}%</span>
+              </div>
+
+              <div class="detail-grid-3">
+                <div class="mini-stat">
+                  <span class="mini-stat-label">ຂາຍລູກຄ້າແລ້ວ</span>
+                  <span class="mini-stat-num">${soldCustQty} ອັນ</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">ໃຊ້ເອງ / ເສຍຫາຍ</span>
+                  <span class="mini-stat-num">${soldSelfQty} / <span class="pct-status-red">${itemDmgQty}</span> ອັນ</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">ຍັງເຫຼືອຂອງລ໋ອດ</span>
+                  <span class="mini-stat-num ${lotTheme.textClass}">${p.remaining_stock} / ${p.total_stock}</span>
+                </div>
+              </div>
+
+              <div class="detail-foot-row">
+                <span>ຍອດຂາຍ: <strong>${formatLAK(itemRevenue)}</strong></span>
+                <span>ກຳໄລ: <strong>${formatLAK(itemProfit)}</strong></span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const partnersEl = document.getElementById('partnersContainer');
+      if (dashboardState.partners.length === 0) {
+        partnersEl.innerHTML = `<div style="font-size:0.8rem; color:var(--text-tertiary);">ຍັງບໍ່ມີລາຍຊື່ຜູ້ແບ່ງປັນກຳໄລ</div>`;
+      } else {
+        partnersEl.innerHTML = dashboardState.partners.map(pt => {
+          const shareValue = (netProfitTotal * Number(pt.percentage || 0)) / 100;
+          return `
+            <div class="list-card">
+              <div>
+                <span style="font-weight:700; font-size:0.88rem;">${pt.name}</span>
+                <span class="pct-badge">${pt.percentage}%</span>
+              </div>
+              <div style="font-weight:800; font-size:0.92rem; color:var(--silver-highlight);">${formatLAK(shareValue)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const damageEl = document.getElementById('dashDamageContainer');
+      if (activeDamages.length === 0) {
+        damageEl.innerHTML = `<div style="font-size:0.8rem; color:var(--text-tertiary);">ຍັງບໍ່ມີເຄື່ອງເສຍຫາຍໃນລ໋ອດປັດຈຸບັນ</div>`;
+      } else {
+        damageEl.innerHTML = activeDamages.map(d => `
+          <div class="list-card">
+            <div>
+              <span class="type-pill damage-pill">ເຄື່ອງເສຍຫາຍ</span>
+              <div style="font-weight:700; font-size:0.86rem;">${d.item_name} — ${d.qty} ອັນ</div>
+              <div style="font-size:0.72rem; color:var(--text-tertiary);">ວັນທີ: ${d.damage_date || '-'} • ລ໋ອດ: ${d.lot_name || '-'}</div>
+            </div>
+            <div style="text-align:right; flex-shrink:0;">
+              <div class="pct-status-red" style="font-weight:800; font-size:0.86rem;">-${d.qty} ອັນ</div>
+              <div style="font-size:0.7rem; color:var(--text-secondary);">ບໍ່ໄລ່ເງິນ</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const salesEl = document.getElementById('salesContainer');
+      if (activeSales.length === 0) {
+        salesEl.innerHTML = `<div style="font-size:0.8rem; color:var(--text-tertiary);">ຍັງບໍ່ມີປະຫວັດການຂາຍໃນລ໋ອດປັດຈຸບັນ</div>`;
+      } else {
+        salesEl.innerHTML = activeSales.map(s => {
+          const isCustomer = s.sale_type === 'customer';
+          const matchedLot = openProducts.find(p =>
+            Number(p.id) === Number(s.product_id) ||
+            `${p.name} (${p.note || ''})` === s.product_name ||
+            p.name === s.product_name
+          );
+          const lotRemText = matchedLot ? ` • ລ໋ອດນີ້ຍັງເຫຼືອ: ${matchedLot.remaining_stock} ອັນ` : '';
+
+          return `
+            <div class="list-card">
+              <div>
+                <span class="type-pill ${isCustomer ? '' : 'self-use'}">
+                  ${isCustomer ? 'ຂາຍໃຫ້ລູກຄ້າ' : 'ໃຊ້ເອງ'}
+                </span>
+                <div style="font-weight:700; font-size:0.86rem;">${s.product_name} — ຂາຍໄປ ${s.quantity} ອັນ</div>
+                <div style="font-size:0.72rem; color:var(--text-tertiary);">
+                  ວັນທີ: ${s.sale_date} • ລ໋ອດ: ${s.note || '-'}${lotRemText}
+                </div>
+              </div>
+              <div style="text-align:right; flex-shrink:0;">
+                <div style="font-weight:800; font-size:0.9rem; color:var(--silver-highlight);">${formatLAK(s.total_amount)}</div>
+                ${isCustomer ? `<div style="font-size:0.7rem; color:var(--text-secondary);">ກຳໄລ +${formatLAK(s.profit)}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderArchiveShelf() {
+      const closedLots = groupProductsByLot(dashboardState.products).filter(l => l.isClosed);
+      const shelfEl = document.getElementById('closedLotsShelf');
+      const detailPanelEl = document.getElementById('openedLotDetailPanel');
+      document.getElementById('closedLotsCountBadge').textContent = `${closedLots.length} ລ໋ອດ`;
+
+      if (closedLots.length === 0) {
+        shelfEl.innerHTML = `<div style="grid-column: 1 / -1; font-size:0.8rem; color:var(--text-tertiary); padding:8px;">ຍັງບໍ່ມີລ໋ອດທີ່ຖືກປິດ — ເມື່ອກົດ "ປິດລ໋ອດ" ໃນໜ້າແອັດມິນ ລ໋ອດຈະມາວາງເປັນຊ່ອງຢູ່ບ່ອນນີ້</div>`;
+        detailPanelEl.innerHTML = '';
+        return;
+      }
+
+      if (!closedLots.some(l => l.lotName === dashboardState.selectedArchiveLot)) {
+        dashboardState.selectedArchiveLot = closedLots[closedLots.length - 1].lotName;
+      }
+
+      shelfEl.innerHTML = closedLots.map(lot => {
+        const lotSales = matchSalesToLotProducts(lot.items, dashboardState.sales);
+        const lotProfit = lotSales
+          .filter(s => s.sale_type === 'customer')
+          .reduce((acc, s) => acc + Number(s.profit || 0), 0);
+        const isSelected = lot.lotName === dashboardState.selectedArchiveLot;
+        const safeLot = String(lot.lotName).replace(/'/g, "\\'");
+
+        return `
+          <button type="button" class="book-slot-btn ${isSelected ? 'active' : ''}" onclick="selectArchiveLot('${safeLot}')">
+            <span class="book-slot-title">${lot.lotName}</span>
+            <span class="book-slot-meta">${lot.items.length} ສິນຄ້າ • ກຳໄລ ${Number(lotProfit).toLocaleString('en-US')}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeLot = closedLots.find(l => l.lotName === dashboardState.selectedArchiveLot);
+      if (!activeLot) {
+        detailPanelEl.innerHTML = '';
+        return;
+      }
+
+      const lotSales = matchSalesToLotProducts(activeLot.items, dashboardState.sales);
+      const lotDamages = matchDamageToLotProducts(activeLot.items, dashboardState.damagedItems);
+      const customerSales = lotSales.filter(s => s.sale_type === 'customer');
+      const selfSales = lotSales.filter(s => s.sale_type !== 'customer');
+
+      const totalRev = customerSales.reduce((acc, s) => acc + Number(s.total_amount || 0), 0);
+      const totalProfit = customerSales.reduce((acc, s) => acc + Number(s.profit || 0), 0);
+      const soldQty = customerSales.reduce((acc, s) => acc + Number(s.quantity || 0), 0);
+      const selfQty = selfSales.reduce((acc, s) => acc + Number(s.quantity || 0), 0);
+      const dmgQty = lotDamages.reduce((acc, d) => acc + Number(d.qty || 0), 0);
+
+      const partnersHtml = dashboardState.partners.length === 0
+        ? `<div style="font-size:0.78rem; color:var(--text-tertiary);">ບໍ່ມີລາຍຊື່ຜູ້ແບ່ງປັນກຳໄລ</div>`
+        : dashboardState.partners.map(pt => {
+            const shareAmt = (totalProfit * Number(pt.percentage || 0)) / 100;
+            return `
+              <div class="list-card">
+                <div>
+                  <strong style="font-size:0.84rem;">${pt.name}</strong>
+                  <span class="pct-badge">${pt.percentage}%</span>
+                </div>
+                <strong style="font-size:0.88rem; color:var(--silver-highlight);">${formatLAK(shareAmt)}</strong>
+              </div>
+            `;
+          }).join('');
+
+      const itemsHtml = activeLot.items.map(p => `
+        <div class="list-card">
+          <div>
+            <strong style="font-size:0.85rem;">${p.name}</strong>
+            <div style="font-size:0.72rem; color:var(--text-secondary);">
+              ຕົ້ນທຶນ ${formatLAK(p.cost_price || 0)} • ລາຄາຂາຍ ${formatLAK(p.sell_price || 0)}
+            </div>
+          </div>
+          <div style="text-align:right; font-size:0.78rem;">
+            ຄົງເຫຼືອ: <strong>${p.remaining_stock}</strong> / ${p.total_stock} ອັນ
+          </div>
+        </div>
+      `).join('');
+
+      const lotDamageHtml = lotDamages.length === 0
+        ? `<div style="font-size:0.78rem; color:var(--text-tertiary);">ບໍ່ມີລາຍການເຄື່ອງເສຍຫາຍໃນລ໋ອດນີ້</div>`
+        : lotDamages.map(d => `
+            <div class="list-card">
+              <div>
+                <span class="type-pill damage-pill">ເຄື່ອງເສຍຫາຍ</span>
+                <div style="font-weight:700; font-size:0.84rem;">${d.item_name} — ${d.qty} ອັນ</div>
+                <div style="font-size:0.72rem; color:var(--text-tertiary);">ວັນທີ: ${d.damage_date || '-'}</div>
+              </div>
+              <div class="pct-status-red" style="font-weight:800; font-size:0.84rem;">-${d.qty} ອັນ</div>
+            </div>
+          `).join('');
+
+      const historyHtml = lotSales.length === 0
+        ? `<div style="font-size:0.78rem; color:var(--text-tertiary);">ບໍ່ມີປະຫວັດການຂາຍໃນລ໋ອດນີ້</div>`
+        : lotSales.map(s => {
+            const isCustomer = s.sale_type === 'customer';
+            return `
+              <div class="list-card">
+                <div>
+                  <span class="type-pill ${isCustomer ? '' : 'self-use'}">${isCustomer ? 'ຂາຍລູກຄ້າ' : 'ໃຊ້ເອງ'}</span>
+                  <div style="font-weight:700; font-size:0.84rem;">${s.product_name} — ${s.quantity} ອັນ</div>
+                  <div style="font-size:0.72rem; color:var(--text-tertiary);">ວັນທີ: ${s.sale_date || '-'}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-weight:800; font-size:0.86rem;">${formatLAK(s.total_amount)}</div>
+                  ${isCustomer ? `<div style="font-size:0.7rem; color:var(--text-secondary);">ກຳໄລ +${formatLAK(s.profit)}</div>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      const closedDateText = activeLot.closedAt
+        ? new Date(activeLot.closedAt).toLocaleString('lo-LA')
+        : 'ປິດແລ້ວ';
+
+      detailPanelEl.innerHTML = `
+        <div class="dark-priority-card">
+          <div class="card-top">
+            <div class="card-heading">ເປີດເບິ່ງປະຫວັດ: ${activeLot.lotName}</div>
+            <span style="font-size:0.7rem; color:var(--text-secondary);">${closedDateText}</span>
+          </div>
+
+          <div class="detail-grid-3">
+            <div class="mini-stat">
+              <span class="mini-stat-label">ຍອດຂາຍລ໋ອດນີ້</span>
+              <span class="mini-stat-num">${formatLAK(totalRev)}</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">ກຳໄລລ໋ອດນີ້</span>
+              <span class="mini-stat-num">${formatLAK(totalProfit)}</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">ຂາຍ / ໃຊ້ / ເສຍຫາຍ</span>
+              <span class="mini-stat-num">${soldQty} / ${selfQty} / <span class="pct-status-red">${dmgQty}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="steel-card">
+          <div class="card-top">
+            <div class="card-heading">ການແບ່ງປັນກຳໄລຂອງ ${activeLot.lotName}</div>
+          </div>
+          ${partnersHtml}
+        </div>
+
+        <div class="steel-card">
+          <div class="card-top">
+            <div class="card-heading">ລາຍການສິນຄ້າໃນ ${activeLot.lotName}</div>
+          </div>
+          ${itemsHtml}
+        </div>
+
+        <div class="steel-card">
+          <div class="card-top">
+            <div class="card-heading">ເຄື່ອງເສຍຫາຍຂອງ ${activeLot.lotName}</div>
+          </div>
+          ${lotDamageHtml}
+        </div>
+
+        <div class="steel-card">
+          <div class="card-top">
+            <div class="card-heading">ປະຫວັດການຂາຍທັງໝົດຂອງ ${activeLot.lotName}</div>
+          </div>
+          ${historyHtml}
+        </div>
+      `;
+    }
+
+    function selectArchiveLot(lotName) {
+      dashboardState.selectedArchiveLot = lotName;
+      renderArchiveShelf();
+    }
+
+    function exportSalesToExcel() {
+      const openProducts = dashboardState.products.filter(p => p.lot_status !== 'closed');
+      const activeSales = matchSalesToLotProducts(openProducts, dashboardState.sales);
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+
+      const headers = [
+        'ລຳດັບ',
+        'ວັນທີຂາຍ',
+        'ປະເພດ',
+        'ສິນຄ້າ / ລ໋ອດ',
+        'ຈຳນວນທີ່ຂາຍ (ອັນ)',
+        'ລາຄາຕໍ່ໜ່ວຍ (ກີບ)',
+        'ຍອດຂາຍລາຍການ (ກີບ)',
+        'ກຳໄລລາຍການ (ກີບ)',
+        'ໝາຍເຫດ / ລ໋ອດ'
+      ];
+
+      let totalSoldQtyAll = 0;
+      let totalCustomerSales = 0;
+      let totalSelfSales = 0;
+      let totalNetProfit = 0;
+
+      const detailRows = activeSales.map((s, idx) => {
+        const qty = Number(s.quantity || 0);
+        const amount = Number(s.total_amount || 0);
+        const profit = Number(s.profit || 0);
+        const isCustomer = s.sale_type === 'customer';
+
+        totalSoldQtyAll += qty;
+        if (isCustomer) {
+          totalCustomerSales += amount;
+          totalNetProfit += profit;
+        } else {
+          totalSelfSales += amount;
+        }
+
+        return [
+          idx + 1,
+          esc(s.sale_date),
+          esc(isCustomer ? 'ຂາຍໃຫ້ລູກຄ້າ' : 'ໃຊ້ເອງ'),
+          esc(s.product_name),
+          qty,
+          Number(s.unit_price || 0),
+          amount,
+          profit,
+          esc(s.note || '-')
+        ].join(',');
+      });
+
+      const grandSummarySection = [
+        '',
+        'ສະຫຼຸບຍອດລ໋ອດປັດຈຸບັນ',
+        ['ລາຍການສະຫຼຸບ', 'ຈຳນວນ / ຍອດເງິນ'].map(esc).join(','),
+        [esc('ຂາຍໄປລວມ (ຈຳນວນອັນ)'), totalSoldQtyAll].join(','),
+        [esc('ຍອດຂາຍລູກຄ້າລວມ (ກີບ)'), totalCustomerSales].join(','),
+        [esc('ຍອດໃຊ້ເອງລວມ (ກີບ)'), totalSelfSales].join(','),
+        [esc('ກຳໄລສຸດທິລວມ (ກີບ)'), totalNetProfit].join(',')
+      ];
+
+      const csvContent = '\uFEFF' + [
+        headers.map(esc).join(','),
+        ...detailRows,
+        ...grandSummarySection
+      ].join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const today = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.setAttribute('download', `pods_ActiveLot_Sales_${today}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderPeerQuickList() {
+      const myId = document.getElementById('myIdInput').value.trim();
+      const currentPeer = document.getElementById('peerIdInput').value.trim();
+      const quickEl = document.getElementById('peerQuickList');
+      document.getElementById('activePeerBadge').textContent = `ຄູ່ສົນທະນາ: ${currentPeer || '-'}`;
+
+      const peerIds = new Set();
+      dashboardState.messages.forEach(m => {
+        const sId = String(m.sender_id || '').trim();
+        const rId = String(m.receiver_id || '').trim();
+        if (sId && sId !== myId) peerIds.add(sId);
+        if (rId && rId !== myId) peerIds.add(rId);
+      });
+
+      const listArr = Array.from(peerIds);
+      if (listArr.length === 0) {
+        quickEl.innerHTML = `<span style="font-size:0.7rem; color:var(--text-tertiary);">ພິມ ID ປາຍທາງເພື່ອເລີ່ມແຊັດ (ເຊັ່ນ: 1002, 1003)</span>`;
+        return;
+      }
+
+      quickEl.innerHTML = `<span style="font-size:0.7rem; color:var(--text-tertiary);">ID ທີ່ພົບ:</span>` +
+        listArr.map(id => {
+          const isAct = id === currentPeer;
+          return `<button type="button" class="id-chip-btn ${isAct ? 'active' : ''}" onclick="selectPeerId('${id}')">ID ${id}</button>`;
+        }).join('');
+    }
+
+    function selectPeerId(id) {
+      document.getElementById('peerIdInput').value = id;
+      renderPeerQuickList();
+      renderChatMessages();
+    }
+
+    function renderChatMessages() {
+      const myId = document.getElementById('myIdInput').value.trim();
+      const peerId = document.getElementById('peerIdInput').value.trim();
+      const logEl = document.getElementById('chatLog');
+      document.getElementById('activePeerBadge').textContent = `ຄູ່ສົນທະນາ: ${peerId || '-'}`;
+
+      const thread = dashboardState.messages.filter(m =>
+        (String(m.sender_id) === myId && String(m.receiver_id) === peerId) ||
+        (String(m.sender_id) === peerId && String(m.receiver_id) === myId)
+      );
+
+      if (thread.length === 0) {
+        logEl.innerHTML = `<div style="text-align:center; color:var(--text-tertiary); font-size:0.78rem; margin-top:112px;">ຍັງບໍ່ມີຂໍ້ຄວາມລະຫວ່າງ ID ${myId} ແລະ ID ${peerId}</div>`;
+        return;
+      }
+
+      logEl.innerHTML = thread.map(m => {
+        const isOutgoing = String(m.sender_id) === myId;
+        const timeText = new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        return `
+          <div class="msg-item ${isOutgoing ? 'msg-out' : 'msg-in'}">
+            <div>${m.content}</div>
+            <span class="msg-meta">ID: ${m.sender_id} • ${timeText}</span>
+          </div>
+        `;
+      }).join('');
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    async function sendChatMessage() {
+      const myId = document.getElementById('myIdInput').value.trim();
+      const peerId = document.getElementById('peerIdInput').value.trim();
+      const inputBox = document.getElementById('chatMessageInput');
+      const messageBody = inputBox.value.trim();
+      if (!myId || !peerId || !messageBody) return;
+
+      inputBox.value = '';
+      const { error } = await supabaseClient.from('messages').insert([{
+        sender_id: myId,
+        receiver_id: peerId,
+        content: messageBody
+      }]);
+      if (error) {
+        console.error('Send message error:', error);
+        alert('ສົ່ງຂໍ້ຄວາມບໍ່ສຳເລັດ: ' + error.message);
+      }
+    }
+
+    document.getElementById('sendMessageButton').addEventListener('click', sendChatMessage);
+    document.getElementById('chatMessageInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendChatMessage();
+    });
+    document.getElementById('myIdInput').addEventListener('input', () => {
+      renderPeerQuickList();
+      renderChatMessages();
+    });
+    document.getElementById('peerIdInput').addEventListener('input', () => {
+      renderPeerQuickList();
+      renderChatMessages();
+    });
+
+    async function initDashboardRealtime() {
+      const loadAllData = async () => {
+        const [prodRes, partRes, saleRes, msgRes, debtRes, dmgRes] = await Promise.all([
+          supabaseClient.from('products').select('*').order('id', { ascending: true }),
+          supabaseClient.from('partners').select('*').order('id', { ascending: true }),
+          supabaseClient.from('sales').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('messages').select('*').order('created_at', { ascending: true }),
+          supabaseClient.from('debts').select('*'),
+          supabaseClient.from('damaged_items').select('*').order('id', { ascending: false })
+        ]);
+
+        if (prodRes.error || partRes.error || saleRes.error || msgRes.error) {
+          console.error('Supabase load error:', prodRes.error || partRes.error || saleRes.error || msgRes.error);
+          return;
+        }
+
+        dashboardState.products = prodRes.data || [];
+        dashboardState.partners = partRes.data || [];
+        dashboardState.sales = saleRes.data || [];
+        dashboardState.messages = msgRes.data || [];
+        dashboardState.debts = debtRes && !debtRes.error ? (debtRes.data || []) : [];
+        dashboardState.damagedItems = dmgRes && !dmgRes.error ? (dmgRes.data || []) : [];
+
+        renderDashboardView();
+        renderArchiveShelf();
+        renderPeerQuickList();
+        renderChatMessages();
+      };
+
+      await loadAllData();
+
+      supabaseClient.channel('pods-user-realtime')
+        .on('postgres_changes', { event: '*', schema: 'public' }, () => loadAllData())
+        .subscribe();
+    }
+
+    initDashboardRealtime();
+  </script>
+</body>
+</html>
