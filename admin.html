@@ -1,1 +1,1641 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="admin" />
+  <title>admin — ແອັດມິນ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+  <style>
+    :root {
+      --bg-canvas: #0b0c0e;
+      --bg-gradient: radial-gradient(circle at 50% 0%, rgba(180, 188, 200, 0.08) 0%, transparent 55%), linear-gradient(180deg, #0d0e11 0%, #090a0c 100%);
+      --header-bg: rgba(13, 15, 18, 0.88);
+      --card-gradient: linear-gradient(165deg, rgba(28, 31, 38, 0.94) 0%, rgba(17, 19, 23, 0.97) 100%);
+      --row-bg: rgba(12, 14, 17, 0.72);
+      --input-bg: #0d0f12;
+      --btn-grad: linear-gradient(180deg, #2b303a 0%, #1c2027 100%);
+      --btn-hover: linear-gradient(180deg, #343a46 0%, #232830 100%);
+      --steel-hairline: rgba(212, 217, 224, 0.14);
+      --steel-bright: rgba(226, 232, 240, 0.28);
+      --text-primary: #eef1f5;
+      --text-secondary: #9aa2b1;
+      --text-tertiary: #6c7482;
+      --text-faded: #555c68;
+      --silver-highlight: #e2e8f0;
+      --metal-stop-1: #f8fafc;
+      --metal-stop-2: #9aa3b0;
+      --metal-stop-3: #e2e8f0;
+      --metal-stop-4: #6b7280;
+      --metal-stop-5: #cbd5e1;
+    }
+
+    body.light-mode {
+      --bg-canvas: #e6e9ee;
+      --bg-gradient: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.75) 0%, transparent 60%), linear-gradient(180deg, #eceff3 0%, #dfe3ea 100%);
+      --header-bg: rgba(238, 241, 245, 0.9);
+      --card-gradient: linear-gradient(165deg, rgba(250, 251, 253, 0.96) 0%, rgba(232, 236, 241, 0.96) 100%);
+      --row-bg: rgba(255, 255, 255, 0.68);
+      --input-bg: #f4f6f8;
+      --btn-grad: linear-gradient(180deg, #d8dee6 0%, #c4ccd6 100%);
+      --btn-hover: linear-gradient(180deg, #e2e7ee 0%, #cdd5df 100%);
+      --steel-hairline: rgba(55, 65, 81, 0.16);
+      --steel-bright: rgba(31, 41, 55, 0.28);
+      --text-primary: #14171c;
+      --text-secondary: #4b5563;
+      --text-tertiary: #6b7280;
+      --text-faded: #9ca3af;
+      --silver-highlight: #1f2937;
+      --metal-stop-1: #334155;
+      --metal-stop-2: #64748b;
+      --metal-stop-3: #1e293b;
+      --metal-stop-4: #475569;
+      --metal-stop-5: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Lao', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image: var(--bg-gradient);
+      color: var(--text-primary);
+      padding-bottom: 64px;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    @keyframes popupDingScale {
+      0% { opacity: 0; transform: scale(0.9); }
+      65% { opacity: 1; transform: scale(1.03); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .sale-popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 8, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .sale-popup-backdrop.show {
+      display: flex;
+    }
+
+    .sale-popup-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card-gradient);
+      border: 1px solid var(--steel-bright);
+      border-radius: 16px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 0 28px rgba(226, 232, 240, 0.24);
+      animation: popupDingScale 0.32s ease;
+    }
+
+    .popup-check-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--silver-highlight);
+      background: var(--row-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-canvas);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card-gradient);
+      border: 1px solid var(--steel-bright);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--steel-hairline);
+      padding: 12px 16px 10px;
+    }
+
+    .title-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto;
+      max-width: 300px;
+    }
+
+    .admin-metal-svg {
+      width: 100%;
+      height: 46px;
+      overflow: visible;
+    }
+
+    .admin-wordmark {
+      font-family: 'Noto Sans Lao', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      fill: url(#adminSteelMetal);
+    }
+
+    .sub-status-row {
+      max-width: 720px;
+      margin: 8px auto 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--steel-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .header-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .install-admin-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--btn-grad);
+      border: 1px solid var(--silver-highlight);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .install-admin-btn.show {
+      display: inline-flex;
+    }
+
+    .admin-sub-tabs {
+      max-width: 720px;
+      margin: 10px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .admin-tab-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--btn-grad);
+      border-color: var(--steel-bright);
+      color: var(--text-primary);
+    }
+
+    .nav-link-pill, .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--btn-grad);
+      border: 1px solid var(--steel-bright);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .main-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .admin-page { display: none; }
+    .admin-page.active { display: block; }
+
+    .steel-card {
+      background: var(--card-gradient);
+      border: 1px solid var(--steel-hairline);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 22px rgba(0, 0, 0, 0.14);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--steel-hairline);
+    }
+
+    .card-heading {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .gray-input, .gray-select {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--steel-hairline);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .gray-input:focus, .gray-select:focus {
+      border-color: var(--steel-bright);
+    }
+
+    .pos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pos-item-card {
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      cursor: pointer;
+    }
+
+    .pos-item-card.selected {
+      background: var(--btn-grad);
+      border-color: var(--steel-bright);
+    }
+
+    .pos-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .pos-check-circle {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--steel-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pos-check-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      display: none;
+    }
+
+    .pos-item-card.selected .pos-check-dot {
+      display: block;
+    }
+
+    .btn-steel {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--btn-grad);
+      color: var(--text-primary);
+      border: 1px solid var(--steel-bright);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-steel:hover {
+      background: var(--btn-hover);
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 11px;
+      font-size: 0.86rem;
+    }
+
+    .calc-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--row-bg);
+      border: 1px dashed var(--steel-bright);
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+
+    .bag-draft-box {
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-bright);
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .confirm-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--btn-grad);
+      border: 1px solid var(--steel-bright);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .lot-summary-box {
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      margin-top: 10px;
+    }
+
+    .lot-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--steel-hairline);
+    }
+
+    .stock-item-edit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--steel-hairline);
+      margin-top: 6px;
+      font-size: 0.78rem;
+    }
+
+    .edit-panel {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--steel-bright);
+    }
+
+    .share-lines {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--steel-hairline);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--row-bg);
+      border: 1px solid var(--steel-hairline);
+      margin-top: 8px;
+      font-size: 0.82rem;
+    }
+
+    .debt-row.unpaid {
+      color: var(--text-primary);
+      font-weight: 700;
+      border-color: var(--steel-bright);
+    }
+
+    .debt-row.paid {
+      color: var(--text-faded);
+      font-weight: 400;
+      opacity: 0.72;
+    }
+
+    .circle-paid-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--steel-bright);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .circle-paid-btn .ring {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circle-paid-btn.is-paid .ring::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      align-items: center;
+    }
+
+    .btn-mini {
+      background: var(--btn-grad);
+      border: 1px solid var(--steel-hairline);
+      color: var(--text-primary);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="salePopupModal" class="sale-popup-backdrop" role="dialog" aria-modal="true">
+    <div class="sale-popup-card">
+      <div class="popup-check-circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <div style="font-size:1rem; font-weight:800; margin-bottom:6px;">ຂາຍສຳເລັດແລ້ວ</div>
+      <div id="salePopupDetail" style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:16px;"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" class="btn-steel" onclick="reloadAdminNow()">ຣີໂຫຼດ</button>
+        <button type="button" class="btn-steel" onclick="closeSalePopup()">ຕົກລົງ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminLockGate" class="lock-screen">
+    <div class="lock-card">
+      <div style="font-size:1.3rem; font-weight:800; letter-spacing:2px; margin-bottom:12px;">ແອັດມິນ</div>
+      <input id="pinField" class="gray-input" type="password" style="text-align:center; margin-bottom:12px;" />
+      <button onclick="unlockAdmin()" class="btn-steel btn-full">ເຂົ້າສູ່ລະບົບ</button>
+    </div>
+  </div>
+
+  <header class="top-header">
+    <div class="title-wrap">
+      <svg class="admin-metal-svg" viewBox="0 0 240 46" xmlns="http://www.w3.org/2000/svg" aria-label="ແອັດມິນ">
+        <defs>
+          <linearGradient id="adminSteelMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--metal-stop-1)" />
+            <stop offset="28%" stop-color="var(--metal-stop-2)" />
+            <stop offset="52%" stop-color="var(--metal-stop-3)" />
+            <stop offset="78%" stop-color="var(--metal-stop-4)" />
+            <stop offset="100%" stop-color="var(--metal-stop-5)" />
+          </linearGradient>
+        </defs>
+        <text x="50%" y="36" text-anchor="middle" class="admin-wordmark">ແອັດມິນ</text>
+      </svg>
+    </div>
+
+    <div class="sub-status-row">
+      <a href="index.html" class="nav-link-pill">ແດສບອດ</a>
+      <span id="currentActiveLotBanner" style="font-size:0.72rem; font-weight:700; color:var(--silver-highlight);">ລ໋ອດປັດຈຸບັນ: ລໍຖ້າເປີດລ໋ອດ</span>
+      <div class="header-right-actions">
+        <button id="installAdminAppBtn" class="install-admin-btn" type="button" onclick="installAdminPwa()">
+          <span>ຕິດຕັ້ງ admin</span>
+        </button>
+        <button id="themeBtn" class="theme-toggle-btn" type="button" onclick="toggleTheme()">
+          <span id="themeBtnText">ໂໝດສະຫວ່າງ</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="admin-sub-tabs">
+      <button id="tabPosBtn" class="admin-tab-btn active" type="button" onclick="switchAdminPage('pos')">ໜ້າຂາຍ</button>
+      <button id="tabDebtBtn" class="admin-tab-btn" type="button" onclick="switchAdminPage('debt')">ໜ້າຄົນຕິດໜີ້</button>
+      <button id="tabDamageBtn" class="admin-tab-btn" type="button" onclick="switchAdminPage('damage')">ເຄື່ອງເສຍຫາຍ</button>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <div id="page-pos" class="admin-page active">
+
+      <section class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">ຂາຍສິນຄ້າ (ສະເພາະລ໋ອດປັດຈຸບັນ)</div>
+          <span id="nextAutoLotBadge" style="font-size:0.74rem; font-weight:700; color:var(--silver-highlight);">ລ໋ອດ 1</span>
+        </div>
+
+        <div id="posProductGrid" class="pos-grid"></div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field-group">
+            <label>ຈຳນວນ</label>
+            <input id="saleQtyInput" class="gray-input" type="number" min="1" value="1" oninput="updateSalePreview()" />
+          </div>
+          <div class="field-group">
+            <label>ວັນທີ</label>
+            <input id="saleDateInput" class="gray-input" type="date" />
+          </div>
+        </div>
+
+        <div class="calc-bar">
+          <span>ຍອດຂາຍ: <strong id="calcGrossTotal">0 ກີບ</strong></span>
+          <span>ສ່ວນຕ່າງກຳໄລ: <strong id="calcDiffProfit">0 ກີບ</strong></span>
+        </div>
+
+        <button type="button" class="btn-steel btn-full" onclick="submitPosSale()">ຢືນຢັນການຂາຍ</button>
+      </section>
+
+      <section class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">ເພີ່ມສະຕັອກຕາມລ໋ອດ</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 2fr; gap:10px;">
+          <div class="field-group">
+            <label>ຊື່ລ໋ອດ</label>
+            <input id="bagLotNameInput" class="gray-input" type="text" value="ລ໋ອດ 1" />
+          </div>
+          <div class="field-group">
+            <label>ຊື່ສິນຄ້າ</label>
+            <input id="bagItemNameInput" class="gray-input" type="text" />
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+          <div class="field-group">
+            <label>ຈຳນວນ</label>
+            <input id="bagItemQtyInput" class="gray-input" type="number" min="1" />
+          </div>
+          <div class="field-group">
+            <label>ລາຄາຕົ້ນທຶນ</label>
+            <input id="bagItemCostInput" class="gray-input" type="number" min="0" value="165000" />
+          </div>
+          <div class="field-group">
+            <label>ລາຄາຂາຍ</label>
+            <input id="bagItemSellInput" class="gray-input" type="number" min="0" value="200000" />
+          </div>
+        </div>
+
+        <button type="button" class="btn-steel btn-full" onclick="addItemToBag()">+ ເພີ່ມລາຍການເຂົ້າລ໋ອດ</button>
+
+        <div class="bag-draft-box">
+          <div style="font-size:0.78rem; font-weight:700; margin-bottom:6px;">ລາຍການໃນລ໋ອດນີ້</div>
+          <div id="bagDraftItemsList"></div>
+          <button type="button" class="btn-steel btn-full" style="margin-top:10px;" onclick="confirmBagStock()">ຢືນຢັນລ໋ອດ</button>
+          <div id="stockConfirmedBanner" class="confirm-banner">ຢືນຢັນການເພີ່ມສະຕັອກ</div>
+        </div>
+
+        <div id="lotsSummaryList"></div>
+      </section>
+
+      <section class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">ແບ່ງເປີເຊັນກຳໄລ</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px;">
+          <div class="field-group">
+            <label>ຊື່</label>
+            <input id="partnerNameInput" class="gray-input" type="text" />
+          </div>
+          <div class="field-group">
+            <label>ເປີເຊັນ (%)</label>
+            <input id="partnerPctInput" class="gray-input" type="number" min="1" max="100" />
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <button id="partnerSaveBtn" type="button" class="btn-steel btn-full" onclick="savePartner()">+ ເພີ່ມ</button>
+          <button id="partnerCancelBtn" type="button" class="btn-steel" style="display:none;" onclick="cancelPartnerEdit()">ຍົກເລີກ</button>
+        </div>
+
+        <div id="partnersManageList" style="margin-top:10px;"></div>
+      </section>
+
+    </div>
+
+    <div id="page-debt" class="admin-page">
+      <section class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">ບັນທຶກ / ແກ້ໄຂຄົນຕິດໜີ້</div>
+          <span id="unpaidDebtTotalLabel" style="font-size:0.78rem; font-weight:800; color:var(--silver-highlight);">0 ກີບ</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field-group">
+            <label>ຊື່</label>
+            <input id="debtPersonInput" class="gray-input" type="text" list="existingDebtorsList" onchange="prefillExistingDebtor()" />
+            <datalist id="existingDebtorsList"></datalist>
+          </div>
+          <div class="field-group">
+            <label>ສິນຄ້າ</label>
+            <input id="debtItemInput" class="gray-input" type="text" />
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+          <div class="field-group">
+            <label>ຈຳນວນ (ອັນ)</label>
+            <input id="debtQtyInput" class="gray-input" type="number" min="1" value="1" oninput="updateDebtPreview()" />
+          </div>
+          <div class="field-group">
+            <label>ລາຄາ/ອັນ</label>
+            <input id="debtPriceInput" class="gray-input" type="number" min="0" value="200000" oninput="updateDebtPreview()" />
+          </div>
+          <div class="field-group">
+            <label>ວັນທີຕິດໜີ້</label>
+            <input id="debtDateInput" class="gray-input" type="date" />
+          </div>
+        </div>
+
+        <div class="calc-bar">
+          <span>ລວມເງິນຕິດໜີ້: <strong id="debtCalcTotal">200,000 ກີບ</strong></span>
+        </div>
+
+        <button type="button" class="btn-steel btn-full" onclick="saveDebtRecord()">ບັນທຶກ</button>
+      </section>
+
+      <section class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">ລາຍຊື່ຄົນຕິດໜີ້</div>
+        </div>
+        <div id="debtsListContainer"></div>
+      </section>
+    </div>
+
+    <div id="page-damage" class="admin-page">
+      <section class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">ບັນທຶກເຄື່ອງເສຍຫາຍ (ສະເພາະລ໋ອດປັດຈຸບັນ • ຕັດສະຕັອກ ບໍ່ໄລ່ເງິນ)</div>
+          <span id="totalDamagedQtyLabel" style="font-size:0.78rem; font-weight:800; color:var(--silver-highlight);">0 ອັນ</span>
+        </div>
+
+        <div class="field-group">
+          <label>ເລືອກສິນຄ້າທີ່ເສຍຫາຍ (ສະເພາະລ໋ອດປັດຈຸບັນ)</label>
+          <select id="damageProductSelect" class="gray-select"></select>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field-group">
+            <label>ຈຳນວນເຄື່ອງເສຍຫາຍ (ອັນ)</label>
+            <input id="damageQtyInput" class="gray-input" type="number" min="1" value="1" />
+          </div>
+          <div class="field-group">
+            <label>ວັນທີເຄື່ອງເສຍຫາຍ</label>
+            <input id="damageDateInput" class="gray-input" type="date" />
+          </div>
+        </div>
+
+        <button type="button" class="btn-steel btn-full" onclick="saveDamagedItem()">ບັນທຶກເຄື່ອງເສຍຫາຍ</button>
+      </section>
+
+      <section class="steel-card">
+        <div class="card-top">
+          <div class="card-heading">ລາຍການເຄື່ອງເສຍຫາຍ (ລ໋ອດປັດຈຸບັນ)</div>
+        </div>
+        <div id="damagedListContainer"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script>
+    (function setupAdminPwa() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="108" fill="#0d0f12"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#eef1f5" font-family="sans-serif" font-weight="800" font-size="122" letter-spacing="4">admin</text></svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(iconSvg)));
+
+      const appleTouchLink = document.createElement('link');
+      appleTouchLink.rel = 'apple-touch-icon';
+      appleTouchLink.href = iconUrl;
+      document.head.appendChild(appleTouchLink);
+
+      const manifestObj = {
+        name: 'admin',
+        short_name: 'admin',
+        start_url: './',
+        display: 'standalone',
+        background_color: '#0b0c0e',
+        theme_color: '#0b0c0e',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'admin-pwa-v1';
+          self.addEventListener('install', () => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              fetch(event.request).catch(() => caches.match(event.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    })();
+
+    let deferredAdminPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredAdminPrompt = e;
+      document.getElementById('installAdminAppBtn').classList.add('show');
+    });
+
+    async function installAdminPwa() {
+      if (!deferredAdminPrompt) return;
+      deferredAdminPrompt.prompt();
+      await deferredAdminPrompt.userChoice;
+      deferredAdminPrompt = null;
+      document.getElementById('installAdminAppBtn').classList.remove('show');
+    }
+
+    const SUPABASE_URL = 'https://kmvwkgtdxhgbarbzfqda.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_CwXSobQoRj0X9eNvsZP2OQ_1Ie7Gmvt';
+    const ADMIN_PIN_CODE = '1234';
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let products = [];
+    let sales = [];
+    let partners = [];
+    let debts = [];
+    let damagedItems = [];
+    let bagDraftItems = [];
+    let selectedProductId = null;
+    let editingProductId = null;
+    let editingPartnerId = null;
+
+    document.getElementById('saleDateInput').valueAsDate = new Date();
+    document.getElementById('debtDateInput').valueAsDate = new Date();
+    document.getElementById('damageDateInput').valueAsDate = new Date();
+
+    const fmtLAK = (n) => Number(n || 0).toLocaleString('en-US') + ' ກີບ';
+
+    // คืนสินค้าที่อยู่ใน "ล็อตปัจจุบันที่เปิดอยู่" เท่านั้น (ถ้ามีหลายล็อตที่เปิดอยู่ จะยึดล็อตล่าสุดที่เปิดอยู่เพื่อไม่ให้ปนกับล็อตก่อนหน้า)
+    function getCurrentActiveLotProducts() {
+      const openProducts = products.filter(p => p.lot_status !== 'closed');
+      if (openProducts.length === 0) return [];
+      const openLotNames = [...new Set(openProducts.map(p => p.note || ''))];
+      const currentLotName = openLotNames[openLotNames.length - 1];
+      return openProducts.filter(p => (p.note || '') === currentLotName);
+    }
+
+    function updateCurrentLotBanner() {
+      const activeLotItems = getCurrentActiveLotProducts();
+      const bannerEl = document.getElementById('currentActiveLotBanner');
+      if (activeLotItems.length === 0) {
+        bannerEl.textContent = 'ລ໋ອດປັດຈຸບັນ: ບໍ່ມີ (ລໍຖ້າເປີດລ໋ອດໃໝ່)';
+      } else {
+        bannerEl.textContent = `ລ໋ອດປັດຈຸບັນ: ${activeLotItems[0].note || 'ລ໋ອດ'}`;
+      }
+    }
+
+    function playDingSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1174.66, now);
+        osc.frequency.exponentialRampToValueAtTime(1567.98, now + 0.14);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.45);
+        setTimeout(() => ctx.close(), 650);
+      } catch (_) {}
+    }
+
+    function openSalePopup(detailText) {
+      document.getElementById('salePopupDetail').textContent = detailText || '';
+      document.getElementById('salePopupModal').classList.add('show');
+      playDingSound();
+    }
+
+    function closeSalePopup() {
+      document.getElementById('salePopupModal').classList.remove('show');
+    }
+
+    function reloadAdminNow() {
+      window.location.reload();
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('light-mode');
+      document.getElementById('themeBtnText').textContent = isLight ? 'ໂໝດມືດ' : 'ໂໝດສະຫວ່າງ';
+      localStorage.setItem('pods_theme_mode', isLight ? 'light' : 'dark');
+    }
+
+    if (localStorage.getItem('pods_theme_mode') === 'light') {
+      document.body.classList.add('light-mode');
+      document.getElementById('themeBtnText').textContent = 'ໂໝດມືດ';
+    }
+
+    function unlockAdmin() {
+      if (document.getElementById('pinField').value === ADMIN_PIN_CODE) {
+        document.getElementById('adminLockGate').style.display = 'none';
+      } else {
+        alert('ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ');
+      }
+    }
+
+    function switchAdminPage(page) {
+      document.getElementById('page-pos').classList.toggle('active', page === 'pos');
+      document.getElementById('page-debt').classList.toggle('active', page === 'debt');
+      document.getElementById('page-damage').classList.toggle('active', page === 'damage');
+      document.getElementById('tabPosBtn').classList.toggle('active', page === 'pos');
+      document.getElementById('tabDebtBtn').classList.toggle('active', page === 'debt');
+      document.getElementById('tabDamageBtn').classList.toggle('active', page === 'damage');
+    }
+
+    function computeNextLotNumber() {
+      const maxNum = products.reduce((max, p) => {
+        const match = String(p.note || '').match(/(\d+)/);
+        const num = match ? Number(match[1]) : 0;
+        return Math.max(max, num);
+      }, 0);
+      return maxNum + 1;
+    }
+
+    function syncAutoLotField() {
+      const activeLotItems = getCurrentActiveLotProducts();
+      const bagLotInput = document.getElementById('bagLotNameInput');
+
+      if (activeLotItems.length > 0 && activeLotItems[0].note) {
+        const currentLotName = activeLotItems[0].note;
+        document.getElementById('nextAutoLotBadge').textContent = currentLotName;
+        if (!bagLotInput.dataset.manual) {
+          bagLotInput.value = currentLotName;
+        }
+      } else {
+        const nextNum = computeNextLotNumber();
+        document.getElementById('nextAutoLotBadge').textContent = `ລ໋ອດ ${nextNum}`;
+        if (!bagLotInput.dataset.manual) {
+          bagLotInput.value = `ລ໋ອດ ${nextNum}`;
+        }
+      }
+    }
+
+    document.getElementById('bagLotNameInput').addEventListener('input', (e) => {
+      e.target.dataset.manual = e.target.value.trim() ? '1' : '';
+    });
+
+    function addItemToBag() {
+      const name = document.getElementById('bagItemNameInput').value.trim();
+      const qty = Number(document.getElementById('bagItemQtyInput').value || 0);
+      const cost = Number(document.getElementById('bagItemCostInput').value || 0);
+      const sell = Number(document.getElementById('bagItemSellInput').value || 0);
+
+      if (!name || qty <= 0) return alert('ກະລຸນາປ້ອນຊື່ສິນຄ້າ ແລະ ຈຳນວນ');
+
+      bagDraftItems.push({ name, qty, cost, sell });
+      document.getElementById('bagItemNameInput').value = '';
+      document.getElementById('bagItemQtyInput').value = '';
+      renderBagDraftItems();
+    }
+
+    function removeBagDraftItem(idx) {
+      bagDraftItems.splice(idx, 1);
+      renderBagDraftItems();
+    }
+
+    function renderBagDraftItems() {
+      const el = document.getElementById('bagDraftItemsList');
+      if (bagDraftItems.length === 0) {
+        el.innerHTML = `<div style="font-size:0.76rem; color:var(--text-tertiary);">0 ລາຍການ</div>`;
+        return;
+      }
+      el.innerHTML = bagDraftItems.map((it, idx) => `
+        <div class="stock-item-edit-row">
+          <div>
+            <strong>${it.name}</strong> × ${it.qty} ອັນ
+            <span style="color:var(--text-secondary);">| ທຶນ ${fmtLAK(it.cost)} / ຂາຍ ${fmtLAK(it.sell)}</span>
+          </div>
+          <button type="button" class="btn-mini" onclick="removeBagDraftItem(${idx})">ລຶບ</button>
+        </div>
+      `).join('');
+    }
+
+    async function confirmBagStock() {
+      const lotLabel = document.getElementById('bagLotNameInput').value.trim() || `ລ໋ອດ ${computeNextLotNumber()}`;
+      if (bagDraftItems.length === 0) return alert('ກະລຸນາເພີ່ມລາຍການເຂົ້າລ໋ອດກ່ອນ');
+
+      const rowsToInsert = bagDraftItems.map(it => ({
+        name: it.name,
+        total_stock: it.qty,
+        remaining_stock: it.qty,
+        cost_price: it.cost,
+        sell_price: it.sell,
+        note: lotLabel,
+        lot_status: 'open'
+      }));
+
+      const { data, error } = await supabaseClient.from('products').insert(rowsToInsert).select();
+      if (error) return alert('ບັນທຶກບໍ່ສຳເລັດ: ' + error.message);
+
+      if (data && data.length > 0) selectedProductId = data[0].id;
+      bagDraftItems = [];
+      delete document.getElementById('bagLotNameInput').dataset.manual;
+      renderBagDraftItems();
+
+      const banner = document.getElementById('stockConfirmedBanner');
+      banner.style.display = 'block';
+      setTimeout(() => { banner.style.display = 'none'; }, 3000);
+
+      await loadAllAdminData();
+    }
+
+    function getSelectedProduct() {
+      const activeLotProducts = getCurrentActiveLotProducts().filter(p => Number(p.remaining_stock) > 0);
+      if (activeLotProducts.length === 0) return null;
+      const found = activeLotProducts.find(p => p.id === selectedProductId);
+      if (found) return found;
+      selectedProductId = activeLotProducts[0].id;
+      return activeLotProducts[0];
+    }
+
+    function renderPosGrid() {
+      const grid = document.getElementById('posProductGrid');
+      const activeItems = getCurrentActiveLotProducts().filter(p => Number(p.remaining_stock) > 0);
+
+      if (activeItems.length === 0) {
+        selectedProductId = null;
+        grid.innerHTML = `<div style="font-size:0.8rem; color:var(--text-tertiary);">ບໍ່ມີສິນຄ້າໃນລ໋ອດປັດຈຸບັນ (ລ໋ອດເກົ່າຖືກປິດແລ້ວ)</div>`;
+        updateSalePreview();
+        return;
+      }
+
+      if (!activeItems.some(i => i.id === selectedProductId)) {
+        selectedProductId = activeItems[0].id;
+      }
+
+      grid.innerHTML = activeItems.map(item => {
+        const isSel = item.id === selectedProductId;
+        const sellPrice = Number(item.sell_price || 0);
+        return `
+          <div class="pos-item-card ${isSel ? 'selected' : ''}" onclick="selectPosItem(${item.id})">
+            <div class="pos-item-top">
+              <strong style="font-size:0.86rem;">${item.name}</strong>
+              <span class="pos-check-circle"><span class="pos-check-dot"></span></span>
+            </div>
+            <div style="font-size:0.73rem; color:var(--text-secondary);">${item.note || ''}</div>
+            <div style="font-size:0.75rem; margin-top:4px;">ເຫຼືອ: <strong>${item.remaining_stock}</strong> • ${fmtLAK(sellPrice)}</div>
+          </div>
+        `;
+      }).join('');
+
+      updateSalePreview();
+    }
+
+    function selectPosItem(id) {
+      selectedProductId = id;
+      renderPosGrid();
+    }
+
+    function updateSalePreview() {
+      const qty = Math.max(1, Number(document.getElementById('saleQtyInput').value || 1));
+      const prod = getSelectedProduct();
+      if (!prod) {
+        document.getElementById('calcGrossTotal').textContent = '0 ກີບ';
+        document.getElementById('calcDiffProfit').textContent = '0 ກີບ';
+        return;
+      }
+      const cost = Number(prod.cost_price || 0);
+      const sell = Number(prod.sell_price || 0);
+      const diffPerUnit = Math.max(0, sell - cost);
+      document.getElementById('calcGrossTotal').textContent = fmtLAK(qty * sell);
+      document.getElementById('calcDiffProfit').textContent = fmtLAK(qty * diffPerUnit);
+    }
+
+    async function submitPosSale() {
+      const prod = getSelectedProduct();
+      const qty = Number(document.getElementById('saleQtyInput').value || 0);
+      const saleDate = document.getElementById('saleDateInput').value;
+
+      if (!prod) return alert('ບໍ່ມີສິນຄ້າທີ່ເປີດຂາຍໃນລ໋ອດປັດຈຸບັນ');
+      if (qty <= 0) return alert('ກະລຸນາປ້ອນຈຳນວນ');
+      if (qty > Number(prod.remaining_stock)) {
+        return alert(`ຍັງເຫຼືອ ${prod.remaining_stock} ອັນ`);
+      }
+
+      const cost = Number(prod.cost_price || 0);
+      const sell = Number(prod.sell_price || 0);
+      const diffProfit = Math.max(0, sell - cost) * qty;
+      const newRemain = Number(prod.remaining_stock) - qty;
+
+      const { error: updErr } = await supabaseClient
+        .from('products')
+        .update({ remaining_stock: newRemain, updated_at: new Date().toISOString() })
+        .eq('id', prod.id);
+      if (updErr) return alert('ບັນທຶກບໍ່ສຳເລັດ: ' + updErr.message);
+
+      const salePayload = {
+        product_id: prod.id,
+        product_name: `${prod.name} (${prod.note})`,
+        sale_type: 'customer',
+        quantity: qty,
+        unit_price: sell,
+        total_amount: qty * sell,
+        profit: diffProfit,
+        sale_date: saleDate,
+        note: prod.note || ''
+      };
+
+      let { error: insErr } = await supabaseClient.from('sales').insert([salePayload]);
+      if (insErr && String(insErr.message || '').includes('product_id')) {
+        const fallbackPayload = { ...salePayload };
+        delete fallbackPayload.product_id;
+        const resRetry = await supabaseClient.from('sales').insert([fallbackPayload]);
+        insErr = resRetry.error;
+      }
+      if (insErr) return alert('ບັນທຶກບໍ່ສຳເລັດ: ' + insErr.message);
+
+      document.getElementById('saleQtyInput').value = '1';
+      await loadAllAdminData();
+      openSalePopup(`${prod.name} (${prod.note}) • ${qty} ອັນ • ${fmtLAK(qty * sell)}`);
+    }
+
+    // ปิดทั้งล็อตตามชื่อล็อต (note) เพื่อให้ทุกสินค้าในล็อตนั้นปิดไปด้วยกัน และเริ่มนับล็อตใหม่
+    async function closeLot(lotId, lotName) {
+      if (!confirm(`ປິດ "${lotName}" ທັງໝົດ? ສິນຄ້າ ແລະ ຍອດໃນລ໋ອດນີ້ຈະຖືກຍ້າຍໄປຄັງລ໋ອດ ແລະ ລະບົບຈະເລີ່ມນັບລ໋ອດໃໝ່`)) return;
+
+      const closedAt = new Date().toISOString();
+      const targetProd = products.find(p => Number(p.id) === Number(lotId));
+      const effectiveLotName = lotName || (targetProd && targetProd.note) || '';
+
+      let query = supabaseClient
+        .from('products')
+        .update({ lot_status: 'closed', closed_at: closedAt });
+
+      if (effectiveLotName) {
+        query = query.eq('note', effectiveLotName);
+      } else {
+        query = query.eq('id', lotId);
+      }
+
+      const { error } = await query;
+      if (error) return alert('ປິດລ໋ອດບໍ່ສຳເລັດ: ' + error.message);
+
+      selectedProductId = null;
+      delete document.getElementById('bagLotNameInput').dataset.manual;
+      await loadAllAdminData();
+    }
+
+    function openEditProduct(id) {
+      editingProductId = id;
+      renderLotsSummary();
+    }
+
+    function cancelEditProduct() {
+      editingProductId = null;
+      renderLotsSummary();
+    }
+
+    async function saveEditedProduct(id) {
+      const name = document.getElementById(`editProdName_${id}`).value.trim();
+      const note = document.getElementById(`editProdLot_${id}`).value.trim();
+      const remaining = Number(document.getElementById(`editProdRem_${id}`).value || 0);
+      const total = Number(document.getElementById(`editProdTot_${id}`).value || 0);
+      const cost = Number(document.getElementById(`editProdCost_${id}`).value || 0);
+      const sell = Number(document.getElementById(`editProdSell_${id}`).value || 0);
+
+      if (!name) return alert('ກະລຸນາປ້ອນຊື່ສິນຄ້າ');
+
+      const { error } = await supabaseClient
+        .from('products')
+        .update({
+          name,
+          note,
+          remaining_stock: remaining,
+          total_stock: Math.max(total, remaining),
+          cost_price: cost,
+          sell_price: sell,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', id);
+
+      if (error) return alert('ແກ້ໄຂບໍ່ສຳເລັດ: ' + error.message);
+      editingProductId = null;
+      await loadAllAdminData();
+    }
+
+    async function deleteProductRow(id) {
+      if (!confirm('ລຶບລາຍການສິນຄ້ານີ້?')) return;
+      const { error } = await supabaseClient.from('products').delete().eq('id', id);
+      if (error) return alert('ລຶບບໍ່ສຳເລັດ: ' + error.message);
+      await loadAllAdminData();
+    }
+
+    // แสดงเฉพาะล็อตที่ยังเปิดอยู่ (lot_status !== 'closed') ในสรุปล็อตหน้าแอดมิน เพื่อให้ล็อตที่ปิดไปแล้วพับเก็บไปเลย
+    function renderLotsSummary() {
+      const box = document.getElementById('lotsSummaryList');
+      const openOnlyProducts = products.filter(p => p.lot_status !== 'closed');
+
+      if (openOnlyProducts.length === 0) {
+        box.innerHTML = `<div style="font-size:0.78rem; color:var(--text-tertiary); margin-top:8px;">ຍັງບໍ່ມີລ໋ອດທີ່ເປີດຢູ່ — ປ້ອນຂໍ້ມູນດ້ານເທິງເພື່ອເລີ່ມລ໋ອດໃໝ່</div>`;
+        return;
+      }
+
+      const grouped = {};
+      openOnlyProducts.forEach(p => {
+        const key = p.note || 'ລ໋ອດ';
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(p);
+      });
+
+      box.innerHTML = Object.entries(grouped).map(([lotName, items]) => {
+        const isClosed = items.every(i => i.lot_status === 'closed');
+        const itemIds = new Set(items.map(i => Number(i.id)));
+        const itemLabels = new Set(items.map(i => `${i.name} (${i.note})`));
+        const itemNames = new Set(items.map(i => i.name));
+
+        const lotSales = sales.filter(s =>
+          (s.product_id && itemIds.has(Number(s.product_id))) ||
+          itemLabels.has(s.product_name) ||
+          (String(s.note || '') === lotName && itemNames.has(s.product_name))
+        );
+
+        const lotSoldQty = lotSales.reduce((acc, s) => acc + Number(s.quantity || 0), 0);
+        const lotSoldMoney = lotSales.reduce((acc, s) => acc + Number(s.total_amount || 0), 0);
+        const lotDiffProfit = lotSales.reduce((acc, s) => acc + Number(s.profit || 0), 0);
+
+        const shareBreakdown = partners.length === 0
+          ? ''
+          : partners.map(pt => {
+              const amt = (lotDiffProfit * Number(pt.percentage || 0)) / 100;
+              return `${pt.name} (${pt.percentage}%): <strong>${fmtLAK(amt)}</strong>`;
+            }).join(' • ');
+
+        const itemsHtml = items.map(p => {
+          if (editingProductId === p.id) {
+            return `
+              <div class="edit-panel">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                  <div>
+                    <label>ຊື່ສິນຄ້າ</label>
+                    <input id="editProdName_${p.id}" class="gray-input" type="text" value="${p.name}" />
+                  </div>
+                  <div>
+                    <label>ລ໋ອດ</label>
+                    <input id="editProdLot_${p.id}" class="gray-input" type="text" value="${p.note || ''}" />
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:8px;">
+                  <div>
+                    <label>ຄົງເຫຼືອ</label>
+                    <input id="editProdRem_${p.id}" class="gray-input" type="number" value="${p.remaining_stock}" />
+                  </div>
+                  <div>
+                    <label>ທັງໝົດ</label>
+                    <input id="editProdTot_${p.id}" class="gray-input" type="number" value="${p.total_stock}" />
+                  </div>
+                  <div>
+                    <label>ຕົ້ນທຶນ</label>
+                    <input id="editProdCost_${p.id}" class="gray-input" type="number" value="${p.cost_price || 0}" />
+                  </div>
+                  <div>
+                    <label>ລາຄາຂາຍ</label>
+                    <input id="editProdSell_${p.id}" class="gray-input" type="number" value="${p.sell_price || 0}" />
+                  </div>
+                </div>
+                <div class="row-actions">
+                  <button type="button" class="btn-mini" onclick="saveEditedProduct(${p.id})">ບັນທຶກ</button>
+                  <button type="button" class="btn-mini" onclick="cancelEditProduct()">ຍົກເລີກ</button>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="stock-item-edit-row">
+              <div>
+                <strong>${p.name}</strong> — ເຫຼືອ ${p.remaining_stock}/${p.total_stock} ອັນ
+                <span style="color:var(--text-secondary);">| ທຶນ ${fmtLAK(p.cost_price || 0)} / ຂາຍ ${fmtLAK(p.sell_price || 0)}</span>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn-mini" onclick="openEditProduct(${p.id})">ແກ້ໄຂ</button>
+                <button type="button" class="btn-mini" onclick="deleteProductRow(${p.id})">ລຶບ</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const safeLotName = String(lotName).replace(/'/g, "\\'");
+
+        return `
+          <div class="lot-summary-box">
+            <div class="lot-summary-head">
+              <div>
+                <strong>${lotName}</strong>
+                <span style="font-size:0.72rem; margin-left:6px; color:var(--text-secondary);">(${isClosed ? 'ປິດແລ້ວ' : 'ເປີດຢູ່'})</span>
+              </div>
+              ${!isClosed ? `<button type="button" class="btn-mini" onclick="closeLot(${items[0].id}, '${safeLotName}')">ປິດລ໋ອດ</button>` : ''}
+            </div>
+            <div style="font-size:0.78rem; display:flex; flex-wrap:wrap; gap:12px;">
+              <span>ຂາຍໄປ: <strong>${lotSoldQty}</strong> ອັນ</span>
+              <span>ໄດ້ມາ: <strong>${fmtLAK(lotSoldMoney)}</strong></span>
+              <span>ສ່ວນຕ່າງກຳໄລ: <strong>${fmtLAK(lotDiffProfit)}</strong></span>
+            </div>
+            ${shareBreakdown ? `<div class="share-lines">${shareBreakdown}</div>` : ''}
+            ${itemsHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function savePartner() {
+      const name = document.getElementById('partnerNameInput').value.trim();
+      const percentage = Number(document.getElementById('partnerPctInput').value || 0);
+      if (!name || percentage <= 0) return alert('ກະລຸນາປ້ອນຊື່ ແລະ ເປີເຊັນ');
+
+      if (editingPartnerId !== null) {
+        const { error } = await supabaseClient.from('partners').update({ name, percentage }).eq('id', editingPartnerId);
+        if (error) return alert('ແກ້ໄຂບໍ່ສຳເລັດ: ' + error.message);
+        cancelPartnerEdit();
+      } else {
+        const { error } = await supabaseClient.from('partners').insert([{ name, percentage }]);
+        if (error) return alert('ເພີ່ມບໍ່ສຳເລັດ: ' + error.message);
+        document.getElementById('partnerNameInput').value = '';
+        document.getElementById('partnerPctInput').value = '';
+      }
+      await loadAllAdminData();
+    }
+
+    function startEditPartner(id, name, pct) {
+      editingPartnerId = id;
+      document.getElementById('partnerNameInput').value = name;
+      document.getElementById('partnerPctInput').value = pct;
+      document.getElementById('partnerSaveBtn').textContent = 'ບັນທຶກການແກ້ໄຂ';
+      document.getElementById('partnerCancelBtn').style.display = 'inline-flex';
+    }
+
+    function cancelPartnerEdit() {
+      editingPartnerId = null;
+      document.getElementById('partnerNameInput').value = '';
+      document.getElementById('partnerPctInput').value = '';
+      document.getElementById('partnerSaveBtn').textContent = '+ ເພີ່ມ';
+      document.getElementById('partnerCancelBtn').style.display = 'none';
+    }
+
+    async function deletePartner(id) {
+      if (!confirm('ລຶບລາຍຊື່ນີ້?')) return;
+      const { error } = await supabaseClient.from('partners').delete().eq('id', id);
+      if (error) return alert('ລຶບບໍ່ສຳເລັດ: ' + error.message);
+      await loadAllAdminData();
+    }
+
+    function renderPartnersManage() {
+      const box = document.getElementById('partnersManageList');
+      if (partners.length === 0) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = partners.map(pt => `
+        <div class="list-row">
+          <div><strong>${pt.name}</strong> — <span>${pt.percentage}%</span></div>
+          <div class="row-actions">
+            <button class="btn-mini" onclick="startEditPartner(${pt.id}, '${String(pt.name).replace(/'/g, "\\'")}', ${pt.percentage})">ແກ້ໄຂ</button>
+            <button class="btn-mini" onclick="deletePartner(${pt.id})">ລຶບ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateDebtPreview() {
+      const qty = Math.max(1, Number(document.getElementById('debtQtyInput').value || 1));
+      const price = Math.max(0, Number(document.getElementById('debtPriceInput').value || 0));
+      document.getElementById('debtCalcTotal').textContent = fmtLAK(qty * price);
+    }
+
+    function prefillExistingDebtor() {
+      const nameVal = document.getElementById('debtPersonInput').value.trim().toLowerCase();
+      const existing = debts.find(d => String(d.person_name).toLowerCase() === nameVal && !d.is_paid);
+      if (existing) {
+        document.getElementById('debtItemInput').value = existing.item_name || '';
+        document.getElementById('debtQtyInput').value = existing.qty || 1;
+        document.getElementById('debtPriceInput').value = existing.unit_price || 0;
+        updateDebtPreview();
+      }
+    }
+
+    async function saveDebtRecord() {
+      const personName = document.getElementById('debtPersonInput').value.trim();
+      const itemName = document.getElementById('debtItemInput').value.trim() || '-';
+      const qty = Math.max(1, Number(document.getElementById('debtQtyInput').value || 1));
+      const unitPrice = Math.max(0, Number(document.getElementById('debtPriceInput').value || 0));
+      const debtDate = document.getElementById('debtDateInput').value;
+
+      if (!personName) return alert('ກະລຸນາປ້ອນຊື່');
+
+      const totalAmount = qty * unitPrice;
+      const existingUnpaid = debts.find(d => String(d.person_name).toLowerCase() === personName.toLowerCase() && !d.is_paid);
+
+      if (existingUnpaid) {
+        const { error } = await supabaseClient
+          .from('debts')
+          .update({ item_name: itemName, qty, unit_price: unitPrice, total_amount: totalAmount, debt_date: debtDate })
+          .eq('id', existingUnpaid.id);
+        if (error) return alert('ບັນທຶກບໍ່ສຳເລັດ: ' + error.message);
+      } else {
+        const { error } = await supabaseClient
+          .from('debts')
+          .insert([{ person_name: personName, item_name: itemName, qty, unit_price: unitPrice, total_amount: totalAmount, debt_date: debtDate, is_paid: false }]);
+        if (error) return alert('ບັນທຶກບໍ່ສຳເລັດ: ' + error.message);
+      }
+
+      document.getElementById('debtPersonInput').value = '';
+      document.getElementById('debtQtyInput').value = '1';
+      updateDebtPreview();
+      await loadAllAdminData();
+    }
+
+    async function toggleDebtPaid(debtId, currentPaid) {
+      const nextPaid = !currentPaid;
+      const { error } = await supabaseClient
+        .from('debts')
+        .update({ is_paid: nextPaid, paid_at: nextPaid ? new Date().toISOString() : null })
+        .eq('id', debtId);
+      if (error) return alert('ບັນທຶກບໍ່ສຳເລັດ: ' + error.message);
+      await loadAllAdminData();
+    }
+
+    function editDebtRow(id) {
+      const row = debts.find(d => d.id === id);
+      if (!row) return;
+      document.getElementById('debtPersonInput').value = row.person_name;
+      document.getElementById('debtItemInput').value = row.item_name;
+      document.getElementById('debtQtyInput').value = row.qty;
+      document.getElementById('debtPriceInput').value = row.unit_price;
+      document.getElementById('debtDateInput').value = row.debt_date || '';
+      updateDebtPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteDebtRow(id) {
+      if (!confirm('ລຶບລາຍການນີ້?')) return;
+      const { error } = await supabaseClient.from('debts').delete().eq('id', id);
+      if (error) return alert('ລຶບບໍ່ສຳເລັດ: ' + error.message);
+      await loadAllAdminData();
+    }
+
+    function renderDebtsPage() {
+      const datalist = document.getElementById('existingDebtorsList');
+      const uniqueNames = [...new Set(debts.map(d => d.person_name))];
+      datalist.innerHTML = uniqueNames.map(n => `<option value="${n}"></option>`).join('');
+
+      const unpaidRows = debts.filter(d => !d.is_paid);
+      const unpaidSum = unpaidRows.reduce((s, d) => s + Number(d.total_amount || 0), 0);
+      document.getElementById('unpaidDebtTotalLabel').textContent = fmtLAK(unpaidSum);
+
+      const listEl = document.getElementById('debtsListContainer');
+      if (debts.length === 0) {
+        listEl.innerHTML = '';
+        return;
+      }
+
+      listEl.innerHTML = debts.map(d => {
+        const paidClass = d.is_paid ? 'paid' : 'unpaid';
+        return `
+          <div class="list-row debt-row ${paidClass}">
+            <div>
+              <div>${d.person_name} — ${d.item_name} (${d.qty} ອັນ)</div>
+              <div style="font-size:0.74rem; opacity:0.85;">
+                ${fmtLAK(d.total_amount)} • ${d.debt_date || '-'}
+              </div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="circle-paid-btn ${d.is_paid ? 'is-paid' : ''}" onclick="toggleDebtPaid(${d.id}, ${Boolean(d.is_paid)})">
+                <span class="ring"></span>
+                <span>ໃຊ້ໜີ້ໝົດແລ້ວ</span>
+              </button>
+              <button type="button" class="btn-mini" onclick="editDebtRow(${d.id})">ແກ້ໄຂ</button>
+              <button type="button" class="btn-mini" onclick="deleteDebtRow(${d.id})">ລຶບ</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ตัวเลือกสินค้าและรายการเครื่องเสียหาย ผูกกับล็อตปัจจุบันเท่านั้น
+    function renderDamagePage() {
+      const sel = document.getElementById('damageProductSelect');
+      const activeLotItems = getCurrentActiveLotProducts();
+      const currentLotName = activeLotItems.length > 0 ? (activeLotItems[0].note || '') : '';
+      const available = activeLotItems.filter(p => Number(p.remaining_stock) > 0);
+
+      sel.innerHTML = available.length === 0
+        ? `<option value="">ບໍ່ມີສິນຄ້າໃນລ໋ອດປັດຈຸບັນ</option>`
+        : available.map(p => `<option value="${p.id}">${p.name} (${p.note || ''}) — ເຫຼືອ ${p.remaining_stock} ອັນ</option>`).join('');
+
+      const lotDamageItems = currentLotName
+        ? damagedItems.filter(d => String(d.lot_name || '') === currentLotName)
+        : [];
+
+      const totalDmg = lotDamageItems.reduce((s, d) => s + Number(d.qty || 0), 0);
+      document.getElementById('totalDamagedQtyLabel').textContent = `${totalDmg} ອັນ`;
+
+      const listEl = document.getElementById('damagedListContainer');
+      if (lotDamageItems.length === 0) {
+        listEl.innerHTML = `<div style="font-size:0.78rem; color:var(--text-tertiary);">ຍັງບໍ່ມີລາຍການເຄື່ອງເສຍຫາຍໃນລ໋ອດປັດຈຸບັນ</div>`;
+        return;
+      }
+
+      listEl.innerHTML = lotDamageItems.map(d => `
+        <div class="list-row">
+          <div>
+            <strong>${d.item_name}</strong> ${d.lot_name ? `(${d.lot_name})` : ''} — <strong>${d.qty} ອັນ</strong>
+            <div style="font-size:0.74rem; color:var(--text-secondary);">ວັນທີ: ${d.damage_date || '-'} • ຕັດສະຕັອກແລ້ວ (ບໍ່ໄລ່ເງິນ)</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn-mini" onclick="deleteDamagedItem(${d.id})">ລຶບ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function saveDamagedItem() {
+      const prodId = Number(document.getElementById('damageProductSelect').value || 0);
+      const qty = Number(document.getElementById('damageQtyInput').value || 0);
+      const dmgDate = document.getElementById('damageDateInput').value;
+
+      const activeLotItems = getCurrentActiveLotProducts();
+      const prod = activeLotItems.find(p => Number(p.id) === prodId);
+      if (!prod) return alert('ກະລຸນາເລືອກສິນຄ້າໃນລ໋ອດປັດຈຸບັນ');
+      if (qty <= 0) return alert('ກະລຸນາປ້ອນຈຳນວນ');
+      if (qty > Number(prod.remaining_stock)) {
+        return alert(`ຍັງເຫຼືອ ${prod.remaining_stock} ອັນ`);
+      }
+
+      const newRem = Number(prod.remaining_stock) - qty;
+      const { error: updErr } = await supabaseClient
+        .from('products')
+        .update({ remaining_stock: newRem, updated_at: new Date().toISOString() })
+        .eq('id', prod.id);
+      if (updErr) return alert('ຕັດສະຕັອກບໍ່ສຳເລັດ: ' + updErr.message);
+
+      const { error: insErr } = await supabaseClient
+        .from('damaged_items')
+        .insert([{
+          product_id: prod.id,
+          item_name: prod.name,
+          lot_name: prod.note || '',
+          qty,
+          damage_date: dmgDate
+        }]);
+      if (insErr) return alert('ບັນທຶກເຄື່ອງເສຍຫາຍບໍ່ສຳເລັດ: ' + insErr.message);
+
+      document.getElementById('damageQtyInput').value = '1';
+      await loadAllAdminData();
+    }
+
+    async function deleteDamagedItem(id) {
+      if (!confirm('ລຶບລາຍການເຄື່ອງເສຍຫາຍນີ້?')) return;
+      const { error } = await supabaseClient.from('damaged_items').delete().eq('id', id);
+      if (error) return alert('ລຶບບໍ່ສຳເລັດ: ' + error.message);
+      await loadAllAdminData();
+    }
+
+    async function loadAllAdminData() {
+      const [pRes, sRes, ptRes, dRes, dmgRes] = await Promise.all([
+        supabaseClient.from('products').select('*').order('id', { ascending: true }),
+        supabaseClient.from('sales').select('*').order('created_at', { ascending: false }),
+        supabaseClient.from('partners').select('*').order('id', { ascending: true }),
+        supabaseClient.from('debts').select('*').order('is_paid', { ascending: true }).order('id', { ascending: false }),
+        supabaseClient.from('damaged_items').select('*').order('id', { ascending: false })
+      ]);
+
+      products = pRes.data || [];
+      sales = sRes.data || [];
+      partners = ptRes.data || [];
+      debts = dRes.data || [];
+      damagedItems = dmgRes.data || [];
+
+      updateCurrentLotBanner();
+      syncAutoLotField();
+      renderBagDraftItems();
+      renderPosGrid();
+      renderLotsSummary();
+      renderPartnersManage();
+      renderDebtsPage();
+      renderDamagePage();
+    }
+
+    loadAllAdminData();
+    supabaseClient.channel('pods-admin-realtime')
+      .on('postgres_changes', { event: '*', schema: 'public' }, () => loadAllAdminData())
+      .subscribe();
+  </script>
+</body>
+</html>
